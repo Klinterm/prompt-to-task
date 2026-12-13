@@ -55,7 +55,7 @@ agent does not count.
 | Signal | Stage | Agent |
 |---|---|---|
 | a plan, not in the quick lane | 2 | plan reviewer and domain expert |
-| an outside fact or source | 1 | researcher |
+| an outside fact or source, or a `[MISSING: ...]` source after a wave | 1, 3 | researcher |
 | a subtask | 3 | one worker |
 | a result | 5a | fresh reviewer |
 | citations, outside facts or numbers in the result | 5b | fact checker |
@@ -161,8 +161,9 @@ changed. Make every Low fix before the next round or the delivery.
 ## Stage 6. Deliver
 
 Write the delivery message: where the result is, which version, what was checked, the counts from
-the fact checker, every claim still `not verified`, every open `[MISSING: ...]`, and every
-ESCALATE. Moving the result anywhere outside the task folder or the place the brief named, or
+the fact checker, every claim still `not verified`, every item under `Not checked:`, every open
+`[MISSING: ...]`, every ESCALATE, and any file the reviewers could not read (a binary format
+without a text export). Moving the result anywhere outside the task folder or the place the brief named, or
 sending, sharing or submitting it, is gate 1: stop for the go.
 
 ## Stage 7. Learn

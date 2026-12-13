@@ -46,7 +46,9 @@ An empty answer is "none". The user may skip setup.
 into a shared folder or a repository is the user's choice: say so once at setup.
 
 A folder synced by a cloud drive can lock files while many workers write. When the task folder sits
-in one and a wave fails on a locked file, say so and suggest a local folder.
+in one and a wave fails on a locked file, say so and suggest a local folder. Sync can also change
+modification times, so the check after each wave (swarm.md) may flag files no worker touched, or
+miss one. In a synced folder, compare the inputs with their copy in `versions/v0/` as well.
 
 ## Versions
 

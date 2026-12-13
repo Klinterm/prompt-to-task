@@ -27,7 +27,10 @@ Check:
    check?
 7. **Size and cost.** Is the number of workers and rounds in proportion to the task? Fewer,
    larger subtasks are often better than many small ones.
-8. **Reversibility.** Does the plan keep a version copy before it changes an existing file of the
+8. **Private material.** Does the plan keep private inputs with workers only, and give the
+   researcher questions in public terms? Does it say whether the fact checker may search the web
+   when the result holds private material (gate 2)?
+9. **Reversibility.** Does the plan keep a version copy before it changes an existing file of the
    user?
 
 Report points as BLOCKING (the plan fails its goal or breaks a gate) or ADJUST (a better way, with

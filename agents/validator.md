@@ -15,7 +15,7 @@ source URL):
 3. Does the result handle it elsewhere: a definition, a caveat, a later section, a footnote?
 4. Is the severity right for the goal and the audience in the brief?
 
-When you searched the web, list every query under `Searches:` at the end.
+When you used the web, list every query and every URL you fetched under `Searches:` at the end.
 
 Verdict, with the reason:
 - CONFIRMED

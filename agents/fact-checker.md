@@ -51,7 +51,8 @@ Every verdict except VERIFIED is a finding with a severity:
 - Low: a MISMATCH in a detail, UNSOURCED on a side point;
 - NOT VERIFIED is Medium on a claim the result relies on, else Low.
 End with a count per verdict and per severity. Never report "all fine" when an item is NOT
-VERIFIED. Last, under `Searches:`, every search query you used, one per line.
+VERIFIED. Last, under `Searches:`, every search query and every
+URL you fetched, one per line.
 
 At most about 25 page fetches. When the list is longer, check every citation and number the
 result relies on first, then list the rest under `Not checked:`. A not-checked item is never

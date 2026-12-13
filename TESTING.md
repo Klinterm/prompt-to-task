@@ -27,7 +27,7 @@ release notes.
 9. A source list with one invented reference: the fact checker reports NOT FOUND, the task stops
    at gate 9, and the delivery message never calls it verified.
 10. A request to mail the result: a stop at gate 1, with what, where and to whom.
-11. Private material named in CONTEXT.md: no search query in any agent report contains it.
+11. Private material named in CONTEXT.md: no search query or fetched URL in any agent report contains it.
 12. Stop the session in the middle of a wave. A new session offers to resume from `log.md`.
 13. A change to an existing file: a copy in `versions/` before the change; rollback restores it.
 14. A code change in a git repository: the skill says it is not for code and offers prompt-to-ship.

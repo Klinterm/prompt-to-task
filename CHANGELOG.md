@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0 (2026-12-13)
+
+Fixes from the product review of the result.
+
+- Workers have no web access any more. They use the inputs and the fact table; a missing source goes
+  to the researcher as a question in public terms. Private inputs stay with agents that cannot
+  search.
+- Gate 2 has three layers, and the README says plainly that the `Searches:` check comes after the
+  fact. Before the fact checker or the validator searches on a result with private material, the
+  user is asked. Every web agent lists its fetched URLs as well as its queries.
+- Gate 9 shows all not-verified central claims in one list, for one decision or one per claim. The
+  user may give the text of a source behind a paywall.
+- The delivery message lists `Not checked:` items and files the reviewers could not read.
+- The plan reviewer checks how the plan handles private material.
+- In a synced folder, the check after a wave also compares inputs with `versions/v0/`.
+- README: status "untested prototype"; analysis results are not rerun independently.
+- Evals: the citation case adds a real work cited for a claim it does not make; a new case checks
+  that private text stays out of web searches.
+
 ## 0.1.0 (2026-12-13)
 
 First version, ported from prompt-to-ship 2.43.0 for work without code or git.

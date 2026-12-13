@@ -6,10 +6,10 @@ literature review, an analysis, a proposal, a plan.
 You give Claude Code a task. prompt-to-task does not just start writing. It writes a brief, makes a
 plan that two reviewers check, splits the work over parallel workers, merges their parts into one
 result, proves each requirement with evidence, and has the result checked by fresh reviewers and a
-fact checker. Nothing leaves your machine without your word.
+fact checker. Nothing is sent, shared or published without your word.
 
-Status: early version. It works, but it has not yet been tested on many kinds of tasks. Feedback is
-welcome (see "Problems and ideas").
+Status: untested prototype. The acceptance test in `TESTING.md` has not run yet. Feedback is welcome
+(see "Problems and ideas").
 
 prompt-to-task is the sister of [prompt-to-ship](https://github.com/Klinterm/prompt-to-ship), which
 does the same for code changes in a git repository. The ideas are the same. The git parts are gone.
@@ -66,12 +66,11 @@ Parallel workers are fast, but they drift apart. prompt-to-task keeps them in li
 | `prompt-to-task:fresh-reviewer` | Reads only the result and the brief. Finds errors, gaps, contradictions, unsupported claims. | no |
 | `prompt-to-task:fact-checker` | Checks every citation, fact and number against its source. | no |
 | `prompt-to-task:validator` | Tries to disprove each serious finding, and each new lesson. | no |
-| `prompt-to-task:researcher` | Finds outside facts and sources on the web. | no |
-| `prompt-to-task:worker` | Writes one subtask to one file. | its own file only |
+| `prompt-to-task:researcher` | Finds outside facts and sources on the web. Gets only questions, never your files. | no |
+| `prompt-to-task:worker` | Writes one subtask to one file, from your inputs and the fact table. No web access. | its own file only |
 
 Among the agents, only workers write, each in its own file. The lead (the main session) writes
-the brief, plan, log, claim map and the merged result. No agent has a shell. Every agent with web
-access lists its search queries, so the lead can check that nothing private left your machine.
+the brief, plan, log, claim map and the merged result. No agent has a shell.
 
 ## Citations and facts
 
@@ -82,14 +81,21 @@ Invented or misused references are the biggest risk in research writing. So:
 - The fact checker finds each cited work itself, checks the details, and reads the source to see
   if it supports the claim. A claim that goes further than its source is marked OVERSTATED.
 - Anything it cannot confirm is NOT VERIFIED. It is never counted as fine.
-- A claim the result relies on that is not verified stops the task. You decide: remove it, weaken
-  it, or keep it with a mark.
+- A claim the result relies on that is not verified stops the task. You get one list and decide
+  once or per claim: remove it, weaken it, or keep it with a mark. For a source behind a paywall,
+  you can give the text and the fact checker checks it.
 - The delivery message lists every claim that is still not verified.
 
 ## Your data stays yours
 
-- Private material stays on your machine. You name it once, in `tasks/CONTEXT.md` or in the brief.
-  Agents with web access search only with public terms, such as a title or an author.
+- You name private material once, in `tasks/CONTEXT.md` or in the brief.
+- Workers read your files but have no web access. The researcher searches the web but never sees
+  your files: it gets only questions in public terms.
+- The fact checker and the validator read the result and search the web. When the result holds private material,
+  you are asked first whether they may search for this task.
+- Every agent with web access lists its queries and the pages it opened. The lead checks them after
+  each run. This is a check after the fact, not a filter: a query that broke the rule has already
+  gone out, and you are told at once.
 - Nothing is sent, shared, uploaded, submitted or published without your explicit go for that one
   action.
 - `tasks/CONTEXT.md` and `tasks/LESSONS.md` are local files. Whether they go into a shared folder
@@ -159,7 +165,9 @@ the change and a short review, without a plan review.
 
 **Analysis scripts.** Workers have no shell. When a result depends on an analysis, the lead shows
 the exact command and runs it only after your go. Its output goes to a file in the task folder, so
-every number can be traced and rerun.
+every number can be traced and rerun. No agent reruns the analysis independently: the fact checker
+recomputes only what it can from the numbers in the result, and the domain expert reads the method.
+Check analysis results yourself.
 
 **With prompt-to-ship.** Both plugins can be installed together. A code change in a git
 repository belongs to prompt-to-ship; prompt-to-task says so and offers it.
