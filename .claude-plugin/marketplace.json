@@ -1,0 +1,14 @@
+{
+  "name": "prompt-to-task",
+  "owner": {
+    "name": "Karel Lintermans"
+  },
+  "description": "From prompt to finished task for Claude Code, without code or git: brief, reviewed plan, parallel workers, evidence, layered fresh review with a fact checker, and delivery on your word.",
+  "plugins": [
+    {
+      "name": "prompt-to-task",
+      "source": "./",
+      "description": "Brief, plan with fixed reviewers, parallel workers, evidence, layered review and a fact checker. For documents, reports, analyses and plans. No git needed."
+    }
+  ]
+}

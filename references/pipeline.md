@@ -1,0 +1,185 @@
+# The pipeline
+
+The one home for stages 0 to 7. Read it once per task. SKILL.md has the summary; gates.md has the
+gates; swarm.md has the workers; task-folder.md has the files.
+
+## Terms
+
+- **task**: one request with one deliverable, in one task folder.
+- **task folder**: `tasks/<YYYY-MM-DD>-<slug>/` in the current folder (task-folder.md).
+- **deliverable**: the result the user asked for (a document, a table, a plan).
+- **subtask**: one piece of the work, done by one worker, written to one output file.
+- **wave**: a set of subtasks that run in parallel; the next wave starts when this one is checked.
+- **risk level**: low, normal or high, for one task (gates.md).
+- **severity**: Critical, High, Medium or Low, for one finding. Write "high risk" or "severity
+  High", never "High" alone.
+- **gate**: a condition that stops the pipeline for the user (gates.md).
+- **go**: the user's explicit yes in chat for one step.
+- **outside fact**: a fact, figure, rule or published work that the user's inputs cannot prove
+  (research.md).
+
+## Why it is built this way
+
+- Human attention is kept for what only a human can decide: the goal, the approach, the claims
+  that carry the result, and anything that leaves the machine.
+- Review happens in layers. Each layer misses some things; few problems pass all of them.
+- An agent must show evidence, not claim that it is done.
+- A reviewer with fresh context finds what the author is blind to. Never give it the chat.
+- Parallel workers are fast but drift apart. Shared inputs before, and one integration after.
+- Author and reviewer agents can loop forever. Cap the rounds, and keep each round small.
+- Every miss becomes a check at the stage that should have caught it.
+
+## Severity scale
+
+Critical, High, Medium, Low. The fresh reviewer and the fact checker define them for their area
+in their agent files. "Medium or higher" decides a follow-up round and gate 4. "High or higher",
+or a contest at Medium or higher, decides the validator (5c).
+
+## What each reviewer gets
+
+Never the chat. Never a steer: no "do not flag", no severity cap, no "the plan chose this, so it
+is fine". Always: the brief, and in stage 2 the plan; in stage 5 the path of the integrated result,
+`claims.md` and `facts.md` when they exist, and the lines of `tasks/CONTEXT.md` and
+`tasks/LESSONS.md` for that stage. In a follow-up round: the findings answered FIX or CONTEST with
+their evidence, and the request to start the report with one verdict line per such finding:
+`<ID>: FIXED | NOT FIXED | CONTEST ACCEPTED | CONTEST REJECTED, <evidence>`.
+
+Reviewers are read-only. The lead writes their reports to `review/round-<n>.md`.
+
+A missing agent type: never start a general agent in its place. Stop, and say: "The prompt-to-task
+agents did not load. Run `/reload-plugins`, or install the plugin again." A review without its
+agent does not count.
+
+## Which agent when
+
+| Signal | Stage | Agent |
+|---|---|---|
+| a plan, not in the quick lane | 2 | plan reviewer and domain expert |
+| an outside fact or source | 1 | researcher |
+| a subtask | 3 | one worker |
+| a result | 5a | fresh reviewer |
+| citations, outside facts or numbers in the result | 5b | fact checker |
+| a finding of severity High or higher, a contest at Medium or higher, or the lead's doubt | 5c | validator |
+| a result | 5d | domain expert |
+| a proposed lesson | 7 | validator in lesson mode |
+
+## Agent models
+
+Each agent file names its default model. The fact checker, the validator, the researcher and the
+worker keep `inherit` (the main model): the result and its claims depend on them. The user may
+choose other models in chat for this task; say once that a smaller model weakens the review.
+
+## Cost estimates
+
+In the PLAN `Cost:` line, count agent runs per model: the reviews of stage 2, the workers per wave,
+and the stage 5 reviewers for round 1, plus a range for rounds 2 and 3. Check the setup once per
+session with `claude auth status`:
+- a subscription plan: give agent runs and a rough token count, as plan usage. No price in money.
+- API billing: give the price too, with the tokens and agent runs.
+- unknown: give agent runs and tokens, and say that the price depends on the setup.
+
+## Stage 0. Brief
+
+See SKILL.md. Risk follows gates.md, "Risk level". The brief names the private material in
+`Limits:` so every later stage knows what must stay on the machine.
+
+## Stage 1. Understand
+
+Read the inputs the brief names and the context. List what is known, what is missing and what
+needs an outside source. Outside facts or sources: research.md. Private inputs stay local: a web
+search holds only public terms (gate 2).
+
+## Stage 2. Plan
+
+Write the PLAN block (SKILL.md). Split the work into subtasks (swarm.md, "Split"). Write the
+shared inputs first: a glossary of key terms, an outline with section numbers, and the fact table
+from stage 1. Start the plan reviewer and the domain expert in parallel, with the brief and the
+plan. A BLOCKING point: change the plan and review again, at most twice; then stop for the user.
+Write the plan to `plan.md`. Show it with its `Cost:` line and wait for the go.
+
+## Stage 3. Work and integrate
+
+Run the waves (swarm.md). After the last wave, the lead integrates: one voice, the glossary terms,
+one numbering, working cross-references, no duplicates, every `[MISSING: ...]` marker either
+filled with a source or kept and listed. The integrated result is the deliverable. Before it
+replaces an existing file of the user, make a version copy (task-folder.md, "Versions").
+
+## Stage 4. Prove
+
+For each "done when" check, give the evidence: a count, a list, a recomputed number, a quote of the
+requirement next to the place that meets it. Fill `claims.md`: one row per claim the result relies
+on, with its source ID, dataset or check, and a status (`sourced`, `computed`, `not verified`).
+A check that fails goes back to stage 3; do not start the review on a result that fails its own
+checks.
+
+## Stage 5. Layered review
+
+- 5a `prompt-to-task:fresh-reviewer`: always.
+- 5b `prompt-to-task:fact-checker`: when the result has citations, outside facts or numbers. For
+  a long result, split the claim list over at most 3 fact checkers in parallel; each gets the
+  whole result and its own part of `claims.md`.
+- 5c `prompt-to-task:validator`, without the reviewer's notes: one per finding of severity High
+  or higher, one per finding at Medium that the lead contests, and one when the lead doubts a
+  finding. Only what survives counts. Keep rejected findings with their reason.
+- 5d `prompt-to-task:domain-expert` on the result: always.
+- 5a, 5b and 5d run in parallel. 5c runs on their findings.
+- 5e converge: every finding gets an ID and one answer (below). Three rounds with a new or
+  reopened finding of severity Medium or higher means the approach is wrong: stop and rethink with
+  the user.
+
+### Finding IDs
+
+`<prefix>-<round>-<n>`, for example FR-1-2. Prefixes: FR fresh reviewer, FC fact checker, DE
+domain expert. The validator gives verdicts, not findings.
+
+### Answers
+
+- FIX: fixed in the next version.
+- CONTEST: not fixed, with evidence the reviewer could check (a section, a source, a
+  computation). "This was intended" is not evidence. The same reviewer sees it in the next round.
+- ESCALATE: the evidence is out of the reviewer's reach, or the choice is the user's. At severity
+  Medium or higher it goes to the user unsettled (gate 4).
+- DECLINE: only for severity Low, with one line why.
+
+### Follow-up rounds
+
+A round 2 or 3 starts only for a FIX or a CONTEST at severity Medium or higher, or an ADJUST from
+5d. In it, each reviewer with such a finding reads the new version, and the fresh reviewer reads
+the whole result again as the final check. The fact checker reads again only the claims that
+changed. Make every Low fix before the next round or the delivery.
+
+### Loop rules
+
+- A finding is settled when its own reviewer says FIXED or CONTEST ACCEPTED, and no other verdict
+  in that round says NOT FIXED.
+- A missing verdict line from a reviewer that ran counts as NOT FIXED.
+- NOT FIXED reopens the finding under its old ID.
+- A reviewer run that fails (an error, a timeout, an empty answer) gets one retry; then it is
+  `not run: <reason>`, never "no findings", and the task stops for the user.
+- Name the class of a repeated error, and fix all instances at once.
+
+## Stage 6. Deliver
+
+Write the delivery message: where the result is, which version, what was checked, the counts from
+the fact checker, every claim still `not verified`, every open `[MISSING: ...]`, and every
+ESCALATE. Moving the result anywhere outside the task folder or the place the brief named, or
+sending, sharing or submitting it, is gate 1: stop for the go.
+
+## Stage 7. Learn
+
+A finding of severity High or higher that the review found, and that an earlier stage could have
+caught, is a miss: learning.md. End with `DONE` as the last line of `log.md`.
+
+## Quick lane
+
+For a small change to an existing result (a paragraph, a table, a fix of a reviewer finding the
+user saw), with low risk and no new outside facts: brief, work without a plan review, 5a fresh
+reviewer, 5b when a claim changed, 5d domain expert. Say "quick lane" in the brief, and give the cost (one
+worker or the lead, one review round) in its `Done when:` or `Limits:` line; the go on the brief
+covers that cost (gate 8). Make the version copy before the change, as always.
+
+## Rules
+
+- Say which agents run and why, and what each found.
+- One topic per task. A second deliverable is a second task folder.
+- Keep the user's own wording of the goal in `brief.md`.

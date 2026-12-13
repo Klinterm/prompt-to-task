@@ -1,0 +1,84 @@
+# The task folder
+
+Read at stage 0. The task folder replaces git: it holds the state, the versions and the history of
+one task.
+
+## Layout
+
+In the current folder:
+
+```
+tasks/
+  CONTEXT.md                 context for every task in this folder (setup)
+  LESSONS.md                 lessons from earlier tasks (learning.md)
+  <YYYY-MM-DD>-<slug>/
+    brief.md                 the brief, with the user's own words of the goal
+    plan.md                  the plan after review
+    log.md                   one line per step; the resume point
+    shared/glossary.md       terms every worker uses
+    shared/outline.md        the structure of the deliverable
+    facts.md                 outside facts and sources (research.md)
+    claims.md                claim to evidence map (stage 4)
+    work/<ID>-<slug>.<ext>   one output per subtask
+    result/                  the integrated deliverable, unless the brief names another place
+    versions/v<N>/           copies before each change
+    review/round-<N>.md      the reviewers' reports and the answers
+```
+
+The slug is a few words of the goal, lowercase, with hyphens. Create only the files a stage needs.
+
+## Setup: CONTEXT.md
+
+When `tasks/CONTEXT.md` is missing, ask these questions in one message, and write the answers.
+An empty answer is "none". The user may skip setup.
+
+1. What kind of work happens in this folder, and for whom (the usual audience)?
+2. Language and style: the language of the results, a style guide, a citation style.
+3. Where the results go: a venue, a client, an internal team; and its rules (a template, a word
+   limit, a required structure). Venue rules come from the user or a file they point to.
+4. Sources: the region and period that count, sources to prefer, sources to exclude.
+5. Integrity: authorship, how the use of AI tools is disclosed, originality and data
+   availability rules. The skill follows these; it never decides them.
+6. Private: material that must never leave this machine (unpublished data, client names,
+   personal data). It never goes into a web search or to an outside service.
+
+`CONTEXT.md` and `LESSONS.md` may hold private material. They stay local. Whether `tasks/` goes
+into a shared folder or a repository is the user's choice: say so once at setup.
+
+A folder synced by a cloud drive can lock files while many workers write. When the task folder sits
+in one and a wave fails on a locked file, say so and suggest a local folder.
+
+## Versions
+
+- Before wave 1, copy every existing input file the plan names to `versions/v0/` (swarm.md).
+- Before the lead changes the deliverable, or any existing file of the user, copy it to
+  `versions/v<N>/` with the next number, and add a line to `log.md`.
+- Only the lead makes and restores versions. Workers never touch `versions/`.
+- Text files and binary files (a word processor file, a spreadsheet, an image) are copied whole.
+  For a binary file, a reviewer gets a text export when the lead can make one; otherwise say that
+  the review is limited to what the agents can read.
+- **Rollback:** copy `versions/v<N>/` back, add a line to `log.md`, and tell the user which version
+  is live.
+- Never delete a version unless the user asks.
+
+## Log
+
+`log.md` has one line per step, newest last:
+
+```
+<YYYY-MM-DD HH:MM> <stage> <what> <status>
+2026-12-13 14:02 stage-3 wave-1 S1 done
+2026-12-13 14:02 stage-3 wave-1 S2 retry: done-when not met (word count 410 of 800)
+2026-12-13 14:20 stage-3 version v2 before integrate
+```
+
+The last line of a finished task is `DONE`.
+
+## Resume
+
+A session can stop in the middle of a wave. When a task folder has a `log.md` whose last line is
+not `DONE`:
+1. Show the last five lines and the stage it reached.
+2. Offer to resume. On yes: rerun every subtask of the open wave that has no `done` line (its
+   output file may be partial: copy it to `versions/` first), then go on.
+3. Never redo a stage that the log marks done, unless the user asks.
