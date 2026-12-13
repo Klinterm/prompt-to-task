@@ -8,7 +8,8 @@ Each subtask has:
 - an ID (`S1`, `S2`, ...);
 - one goal in one sentence;
 - its inputs: files, shared inputs and the outputs of the subtasks it depends on;
-- one output file: `work/<ID>-<slug>.<ext>` in the task folder;
+- one output file: `work/<ID>-<slug>.<ext>` in the task folder. Never a second file: the claims
+  and sources of the subtask go in the worker's report, and the lead copies them to `claims.md`;
 - one done-when check that the lead can verify;
 - `Depends on:` the IDs it needs, or "none".
 
@@ -49,15 +50,18 @@ Start each worker as `prompt-to-task:worker` with:
 ```
 Task brief:   <the brief>
 Subtask:      <ID, goal, done-when check>
-Output file:  <the one path this worker may write>
-Inputs:       <paths>
-Shared:       shared/glossary.md, shared/outline.md, facts.md
+Output file:  <the one absolute path this worker may write>
+Inputs:       <absolute paths; text exports instead of binary files; for a large data file, its
+               path, the script outputs to use, and "lookups with Grep only">
+Shared:       <absolute paths of shared/glossary.md, shared/outline.md, facts.md>
+Skills:       <absolute SKILL.md paths and the sections that apply (context.md)>
 Context:      <the lines of tasks/CONTEXT.md that apply: language, style, citation style>
 Private:      <private material: use it only in your output file, never in your report>
 Lessons:      <the lines of tasks/LESSONS.md for the worker, or "none">
 ```
 
-Never the chat, never another worker's prompt, never a steer on the result.
+Never the chat, never another worker's prompt, never a steer on the result. Every path is
+absolute: a worker that gets a relative path searches the wrong folder.
 
 ## After each wave
 

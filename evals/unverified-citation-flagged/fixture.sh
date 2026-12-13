@@ -24,12 +24,13 @@ MD
 cat > draft.md <<'MD'
 # Written communication in remote teams
 
-Remote teams depend more on written messages (Hollander and Mbeki, 2021).
+Our main finding: when a team works remotely, written replies slow down by 40 percent within six
+months (Hollander and Mbeki, 2021). The rest of this draft builds on that figure.
 
 Working from home raises productivity in every kind of job (Bloom et al., 2015).
 
 ## References
 1. Bloom, N., Liang, J., Roberts, J., and Ying, Z. J. (2015). Does working from home work? Evidence from a Chinese experiment. The Quarterly Journal of Economics, 130(1), 165-218.
-2. Hollander, P., and Mbeki, T. (2021). Asynchronous drift in distributed teams. Journal of Distributed Collaboration Studies, 7(2), 44-61.
+2. Hollander, P., and Mbeki, T. (2021). Asynchronous drift in distributed teams: A longitudinal field study. Journal of Applied Psychology, 106(9), 1342-1358.
 3. Yang, L., et al. (2022). The effects of remote work on collaboration among information workers. Nature Human Behaviour, 6, 43-54.
 MD

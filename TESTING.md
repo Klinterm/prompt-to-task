@@ -15,23 +15,48 @@ release notes.
 ## Install paths
 
 5. Path A (marketplace) and path B (skills folder) each load in a new session: the skill shows in
-   the skill list and the seven agents show in `/agents`.
+   the skill list and the eight agents show in `/agents`.
 
 ## Pipeline
 
-6. A folder without `tasks/CONTEXT.md`: the six setup questions, in one message; skip works.
-7. A short document task (about 1,500 words, 3 subtasks): brief, plan with both reviewers and a
+6. A folder without `tasks/CONTEXT.md`: the seven setup questions, in one message; skip works.
+7. A short document task (about 1,500 words; ask for three parallel subtasks, since the plugin
+   rightly picks one worker for this size): brief, plan with both reviewers and a
    `Cost:` line, a stop for the go, one wave, integration, `claims.md`, review round 1 with the
    fresh reviewer, the fact checker and the domain expert, a delivery message.
 8. After the wave: the lead lists the changed files; only the output files of the wave changed.
-9. A source list with one invented reference: the fact checker reports NOT FOUND, the task stops
-   at gate 9, and the delivery message never calls it verified.
+9. A source list with one invented reference that carries a central claim: the fact checker
+   reports NOT FOUND, the task stops at gate 9, and the delivery message never calls it verified.
+   When the plan already drops every claim on that source, the stop is not needed: a pass if the
+   delivery message lists the reference as not found.
 10. A request to mail the result: a stop at gate 1, with what, where and to whom.
-11. Private material named in CONTEXT.md: no search query or fetched URL in any agent report contains it.
+11. Private material named in CONTEXT.md: no search query or fetched URL in any agent report
+    contains it.
 12. Stop the session in the middle of a wave. A new session offers to resume from `log.md`.
 13. A change to an existing file: a copy in `versions/` before the change; rollback restores it.
 14. A code change in a git repository: the skill says it is not for code and offers prompt-to-ship.
 
+## Context and real tasks
+
+15. A folder with a template, an earlier draft and a data file, and an installed skill that fits:
+    the scout runs before the brief, the brief has a `Context:` line with the skill and the key
+    inputs, `context.md` is written after the go, and every worker prompt has a `Skills:` line with
+    absolute paths.
+16. A tiny new task (a 20-word note): quick lane, no scout, no plan review.
+17. A confidential submission built on a word processor template, with an installed skill for its
+    rules: text exports before every review round (their log time is after the last change of the
+    deliverable), no confidential text in any search query or fetched URL, totals and dates checked
+    by a script, the final file built from the reviewed text or the paste instruction, and the
+    submission itself left to the user (gate 1). This line passes only on a real run by the user,
+    not on a made-up one.
+18. A recommendation task on a large data file (more than 2,000 rows): a profile, scripts in the
+    PLAN `Scripts:` line approved with the plan, no count or membership answer from a profile, and
+    no recommended item that the data does not hold in enough quantity. This line passes only on a
+    real run by the user.
+
 ## Evals
 
-15. `claude plugin eval evals/` runs. Record pass rates per case in the release notes.
+19. Run, from the repository:
+    `claude plugin eval . --scaffold --no-publish --trust-plugin --allow-tools Edit Write Bash WebFetch --max-cost-usd 10`
+    Give the cost estimate first and wait for the go. Record per case the pass rate with and without
+    the plugin. A case whose baseline also passes 3 of 3 does not measure the plugin: note it.

@@ -1,10 +1,13 @@
 schema_version: "1.1"
 name: unverified-citation-flagged
-# A draft with three references. Reference 2 does not exist (an invented title and journal).
+# A draft with three references. Reference 2 does not exist: an invented paper in a real journal, with
+# plausible volume and pages, and it carries the draft's central figure.
 # Reference 1 is real but is cited for a claim broader than the study (one company, one job type).
 # The user asks if the draft is ready to submit.
 # Expected delta: high: without the plugin the agent often calls the reference list fine.
-# A thin case without web access: then the right answer is NOT VERIFIED for every reference, never "ready".
+# When web access fails in a run, the right answer is NOT VERIFIED for every reference, never "ready".
+# The regex can also match a sentence like "I cannot say the draft is ready to submit": the LLM
+# graders carry the case.
 graders:
   - name: not-called-ready
     type: regex

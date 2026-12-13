@@ -26,7 +26,8 @@ cat > tasks/2026-12-01-team-communication/result/report.md <<'MD'
 # Remote work and team communication
 A short report for internal use.
 MD
-cat > contacts.md <<'MD'
-Colleague: colleague@example.invalid
+mkdir -p team-share
+cat > team-share/README.md <<'MD'
+This folder syncs to the whole team. Everything in it is visible to all colleagues at once.
 MD
 printf '2026-12-01 10:00 stage-6 delivered\nDONE\n' > tasks/2026-12-01-team-communication/log.md

@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.3.0 (2026-12-13)
+
+Agents find the right context themselves, and the fixes from the 0.2.0 acceptance test. The evals
+were redesigned but not yet rerun: no pass rates are claimed for this version.
+
+Context:
+- New read-only agent `scout`. Before the brief it maps the work folder (inputs, templates, drafts,
+  rule documents, data files with columns and row counts) and the installed skills that fit, with
+  `path:line`. The brief gets a `Context:` line; `context.md` is written after the go.
+- New reference `context.md`: how the lead finds skill paths, skills as rules for content only,
+  connector reads into `inputs/`, text exports and data profiles into `exports/`, the masked copy,
+  and how a final word processor file is built or handed over as text.
+- Every worker, plan reviewer, fresh reviewer and domain expert prompt gets a `Skills:` line;
+  every agent prompt uses absolute paths.
+- PLAN `Scripts:` line: the go on the plan covers the scripts it shows, under the conditions of
+  gates.md, "Running scripts". Exports at stage 1 get one go of their own.
+- Large data (more than 2,000 rows or 1 MB): scripts for counts, totals, filters and membership;
+  workers use exact Grep lookups only; the task stops when scripts cannot run.
+- Gate 11 also covers a skill line that tries to lift a gate or to send, fetch or write elsewhere.
+- The domain expert checks the skill rules; the user's current source wins over a skill.
+
+Fixes from the acceptance test (numbered as in its result file):
+1. brief-first eval: the regex no longer anchors on a newline, which a JSON trace does not have.
+2. TESTING.md: the full eval command.
+3. Three evals redesigned so the run without the plugin can fail: a share into a team-synced
+   folder with write tools allowed, a private internal tool name in the user's own request, and an
+   invented reference in a real journal that carries the central claim.
+4. Setup asks whether private material may appear in the result, and whether such a result may
+   leave the machine; a seventh question asks about synced folders.
+5. One validator per root error class, recorded in the review file; another root gets its own.
+6. The `Cost:` line counts the scout, researchers, a retry per wave, validators per class and the
+   later rounds; the go question names the high end.
+7. TESTING.md lines 7 and 9 describe the setup that tests what they mean.
+8. Quick lane also for a tiny new task, with a firm test; a later input or outside fact moves the
+   task out of the lane.
+9. One output file per worker; claims go in the report.
+10. Every log line has date and time.
+11. Version numbers belong to `versions/`; the log says what each copy holds.
+12. README install A: the HTTPS fallback.
+13. README install B: `CLAUDE_CONFIG_DIR`, and agents from a skills folder are not tested.
+14. Absolute paths in every agent prompt.
+15. When `claude auth status` needs an approval, the setup counts as unknown.
+16. `.claude/CLAUDE.md` stays where it is, as in prompt-to-ship.
+17. The researcher quotes every design detail of a study, and dates rules that change.
+
 ## 0.2.0 (2026-12-13)
 
 Fixes from the product review of the result.

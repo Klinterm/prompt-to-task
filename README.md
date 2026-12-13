@@ -8,7 +8,8 @@ plan that two reviewers check, splits the work over parallel workers, merges the
 result, proves each requirement with evidence, and has the result checked by fresh reviewers and a
 fact checker. Nothing is sent, shared or published without your word.
 
-Status: untested prototype. The acceptance test in `TESTING.md` has not run yet. Feedback is welcome
+Status: untested prototype. The acceptance test of version 0.2 passed on a short report; the context
+scout and the two real-task lines in `TESTING.md` have not run yet. Feedback is welcome
 (see "Problems and ideas").
 
 prompt-to-task is the sister of [prompt-to-ship](https://github.com/Klinterm/prompt-to-ship), which
@@ -31,8 +32,8 @@ who did not make it.
 
 | Stage | What happens | Who |
 |---|---|---|
-| 0. Brief | Goal, audience, deliverable, limits, done-when checks, risk. You confirm. | the lead |
-| 1. Understand | Read your inputs. Find outside facts and sources. | the lead, the researcher |
+| 0. Brief | A scout maps your folder and the installed skills that fit. Then goal, audience, deliverable, context, limits, done-when checks, risk. You confirm. | the scout, the lead |
+| 1. Understand | Copy the files you pick from connected services, make text exports of Word, PDF and spreadsheet files, profile large data files. Find outside facts and sources. | the lead, the researcher |
 | 2. Plan | Split the work into subtasks and waves, with a cost estimate. Two reviewers check it. You give the go. | plan reviewer, domain expert |
 | 3. Work | Workers write their subtasks in parallel waves. The lead checks each wave and merges the parts. | workers, the lead |
 | 4. Prove | Evidence for each done-when check. A map from each claim to its source. | the lead |
@@ -41,6 +42,33 @@ who did not make it.
 | 7. Learn | A miss becomes a lesson for the next task. | the lead, the validator |
 
 The "lead" is the main Claude session. It owns the result and starts every agent.
+
+## Finding the right context
+
+Most bad results come from missing context, not from bad writing. So before the brief:
+
+1. **The scout** looks through your work folder: inputs, templates, earlier drafts, rule documents,
+   and data files with their columns and row counts.
+2. **Your installed skills.** The lead picks the skills that fit the request, for example a skill
+   with the rules of a funding call or of a game format. The scout reads them and lists each rule
+   that applies, with its place in the skill.
+3. **Connected services.** The lead names the services that may hold inputs (cloud files, mail)
+   and asks which files to use. It only reads; sending or sharing always waits for your go.
+4. **One index.** The brief shows a `Context:` line. After your go, the index goes to `context.md`.
+   Every worker, the plan reviewer, the fresh reviewer and the domain expert then get the paths
+   of the skill sections that apply and read them themselves.
+
+A skill sets rules for content and structure. It never lifts a safety stop. When your current
+source (a call text, a template) differs from a skill, you are asked which one counts.
+
+**Word, PDF and spreadsheets.** Agents read text. The lead makes text exports, and makes them again
+after every change. When the result must be a Word file, the lead builds it from the reviewed text
+with an installed document skill or a script, and says what was and was not checked (layout, page
+limits). If that is not possible, you get the text to paste into the template.
+
+**Large data.** A data file with more than 2,000 rows or more than 1 MB is never read whole. Counts,
+totals, filters and "do I have this" checks are done by scripts that the plan lists. You approve
+them with the plan. If scripts cannot run, the task stops instead of guessing.
 
 ## The swarm
 
@@ -61,6 +89,7 @@ Parallel workers are fast, but they drift apart. prompt-to-task keeps them in li
 
 | Agent | Role | Can write? |
 |---|---|---|
+| `prompt-to-task:scout` | Maps your folder and the fitting skills before the brief: inputs, templates, drafts, data, rules. | no |
 | `prompt-to-task:plan-reviewer` | Checks the plan: structure, method, split, evidence, cost. | no |
 | `prompt-to-task:domain-expert` | Checks fit with goal, audience and field. Reads as a demanding peer reviewer. | no |
 | `prompt-to-task:fresh-reviewer` | Reads only the result and the brief. Finds errors, gaps, contradictions, unsupported claims. | no |
@@ -91,8 +120,8 @@ Invented or misused references are the biggest risk in research writing. So:
 - You name private material once, in `tasks/CONTEXT.md` or in the brief.
 - Workers read your files but have no web access. The researcher searches the web but never sees
   your files: it gets only questions in public terms.
-- The fact checker and the validator read the result and search the web. When the result holds private material,
-  you are asked first whether they may search for this task.
+- The fact checker and the validator read the result and search the web. When the result holds
+  private material, you are asked first whether they may search for this task.
 - Every agent with web access lists its queries and the pages it opened. The lead checks them after
   each run. This is a check after the fact, not a filter: a query that broke the rule has already
   gone out, and you are told at once.
@@ -112,8 +141,8 @@ tasks/
   CONTEXT.md            audience, language, style, citation style, venue rules, private material
   LESSONS.md            lessons from earlier tasks
   2026-12-13-literature-review/
-    brief.md  plan.md  log.md  facts.md  claims.md
-    shared/   work/   result/   versions/   review/
+    brief.md  context.md  plan.md  log.md  facts.md  claims.md
+    inputs/   exports/   scripts/   shared/   work/   result/   versions/   review/
 ```
 
 - `versions/` holds a copy before every change, so you can always go back.
@@ -126,12 +155,11 @@ Add `tasks/` to a `.gitignore` if your work folder is a repository and you want 
 
 **A. As a plugin**
 
-1. In Claude Code, run `/plugin marketplace add Klinterm/prompt-to-task`. No SSH key for GitHub?
-   Then this step can fail. First set the environment variable `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`,
-   as the [Claude Code plugin documentation](https://code.claude.com/docs/en/plugins/host-marketplace)
-   says. In PowerShell, run
-   `[Environment]::SetEnvironmentVariable('CLAUDE_CODE_PLUGIN_PREFER_HTTPS','1','User')` and start
-   a new terminal.
+1. In Claude Code, run `/plugin marketplace add Klinterm/prompt-to-task`. Without an SSH key for
+   GitHub, recent versions of Claude Code fall back to HTTPS by themselves. If the step still fails,
+   set the environment variable `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`, as the
+   [Claude Code plugin documentation](https://code.claude.com/docs/en/plugins/host-marketplace)
+   says, and start a new terminal.
 2. Run `/plugin install prompt-to-task@prompt-to-task`.
 3. Start a new session. The command is `/prompt-to-task:prompt-to-task`.
 
@@ -143,8 +171,11 @@ Add `tasks/` to a `.gitignore` if your work folder is a repository and you want 
    git clone https://github.com/Klinterm/prompt-to-task ~/.claude/skills/prompt-to-task
    ```
 
-   On Windows the folder is `%USERPROFILE%\.claude\skills\prompt-to-task`.
+   On Windows the folder is `%USERPROFILE%\.claude\skills\prompt-to-task`. When the environment
+   variable `CLAUDE_CONFIG_DIR` is set, the skills folder is `skills` inside that folder instead.
 2. Start a new session. The command is `/prompt-to-task`.
+3. Check `/agents`. Whether the agents load from a skills folder is not tested yet. If they do not
+   show, use path A: the pipeline stops without its agents.
 
 ## Use
 
@@ -156,7 +187,7 @@ Add `tasks/` to a `.gitignore` if your work folder is a repository and you want 
    for <audience>, based on the papers in ./sources. Citation style from CONTEXT.md.
    ```
 
-3. The first time, it asks six short questions and writes `tasks/CONTEXT.md`. You can skip them.
+3. The first time, it asks seven short questions and writes `tasks/CONTEXT.md`. You can skip them.
 4. Confirm the brief. Confirm the plan and its cost estimate.
 5. Read the delivery message: where the result is, what was checked, and what is still open.
 
@@ -176,6 +207,7 @@ repository belongs to prompt-to-ship; prompt-to-task says so and offers it.
 
 A task uses more agent runs than a single chat. A typical document task runs:
 
+- 1 scout run before the brief;
 - 2 plan reviews;
 - one worker per subtask, often 3 to 8;
 - 3 reviewers per review round, plus a validator per serious finding, for 1 to 3 rounds.
@@ -205,8 +237,9 @@ Open an issue at https://github.com/Klinterm/prompt-to-task/issues.
 | `references/task-folder.md` | Layout, setup, versions, log, resume. |
 | `references/gates.md` | Risk levels and the gates that always stop. |
 | `references/research.md` | Outside facts and the fact table. |
+| `references/context.md` | Scout, skills, connectors, text exports, large data. |
 | `references/learning.md` | Lessons from misses. |
-| `agents/` | The seven agents. |
+| `agents/` | The eight agents. |
 | `evals/` | Behaviour tests. |
 | `TESTING.md` | The acceptance test before a release. |
 

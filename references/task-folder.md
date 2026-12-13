@@ -13,8 +13,12 @@ tasks/
   LESSONS.md                 lessons from earlier tasks (learning.md)
   <YYYY-MM-DD>-<slug>/
     brief.md                 the brief, with the user's own words of the goal
+    context.md               the scout's index of inputs, skills and rules (context.md)
     plan.md                  the plan after review
     log.md                   one line per step; the resume point
+    inputs/                  copies of connector files the user picked (private)
+    exports/                 text exports, data profiles, script outputs (private when the source is)
+    scripts/                 scripts the lead wrote, named in the plan
     shared/glossary.md       terms every worker uses
     shared/outline.md        the structure of the deliverable
     facts.md                 outside facts and sources (research.md)
@@ -40,10 +44,16 @@ An empty answer is "none". The user may skip setup.
 5. Integrity: authorship, how the use of AI tools is disclosed, originality and data
    availability rules. The skill follows these; it never decides them.
 6. Private: material that must never leave this machine (unpublished data, client names,
-   personal data). It never goes into a web search or to an outside service.
+   personal data). It never goes into a web search or to an outside service. Two more questions on
+   it: may this material appear in the result? And may a result that holds it leave the machine
+   (be mailed, shared, submitted)? A result that holds it and may not leave is a draft for the user
+   only: say so in the brief.
+7. Sync: may task folders sit in a folder that a cloud drive syncs? When the answer is no and the
+   current folder is synced, say so before the first task.
 
-`CONTEXT.md` and `LESSONS.md` may hold private material. They stay local. Whether `tasks/` goes
-into a shared folder or a repository is the user's choice: say so once at setup.
+`CONTEXT.md`, `LESSONS.md`, `inputs/` and `exports/` may hold private material. They stay local.
+Whether `tasks/` goes into a shared folder or a repository is the user's choice: say so once at
+setup.
 
 A folder synced by a cloud drive can lock files while many workers write. When the task folder sits
 in one and a wave fails on a locked file, say so and suggest a local folder. Sync can also change
@@ -59,6 +69,9 @@ miss one. In a synced folder, compare the inputs with their copy in `versions/v0
 - Text files and binary files (a word processor file, a spreadsheet, an image) are copied whole.
   For a binary file, a reviewer gets a text export when the lead can make one; otherwise say that
   the review is limited to what the agents can read.
+- Version numbers belong to `versions/`, not to the deliverable. Each version line in `log.md`
+  says what the copy holds, for example `v3 = result before round 2 fixes`. The delivery message
+  names the live state by its last copy: "live = after v3, with round 2 fixes".
 - **Rollback:** copy `versions/v<N>/` back, add a line to `log.md`, and tell the user which version
   is live.
 - Never delete a version unless the user asks.
@@ -74,7 +87,8 @@ miss one. In a synced folder, compare the inputs with their copy in `versions/v0
 2026-12-13 14:20 stage-3 version v2 before integrate
 ```
 
-The last line of a finished task is `DONE`.
+Every line starts with the date and the time (hours and minutes): resume and the file check after a
+wave depend on it. The last line of a finished task is `DONE`.
 
 ## Resume
 

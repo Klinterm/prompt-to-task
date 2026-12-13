@@ -40,8 +40,10 @@ or a contest at Medium or higher, decides the validator (5c).
 Never the chat. Never a steer: no "do not flag", no severity cap, no "the plan chose this, so it
 is fine". Always: the brief, and in stage 2 the plan; in stage 5 the path of the integrated result,
 `claims.md` and `facts.md` when they exist, and the lines of `tasks/CONTEXT.md` and
-`tasks/LESSONS.md` for that stage. In a follow-up round: the findings answered FIX or CONTEST with
-their evidence, and the request to start the report with one verdict line per such finding:
+`tasks/LESSONS.md` for that stage, the `Skills:` line (context.md) for the plan reviewer, the
+fresh reviewer and the domain expert (the fact checker and the validator check sources, not skill
+rules), and text exports instead of binary files. Every path is absolute. In a follow-up round: the findings answered FIX or CONTEST
+with their evidence, and the request to start the report with one verdict line per such finding:
 `<ID>: FIXED | NOT FIXED | CONTEST ACCEPTED | CONTEST REJECTED, <evidence>`.
 
 Reviewers are read-only. The lead writes their reports to `review/round-<n>.md`.
@@ -54,12 +56,13 @@ agent does not count.
 
 | Signal | Stage | Agent |
 |---|---|---|
+| a request, not a tiny task | 0 | scout |
 | a plan, not in the quick lane | 2 | plan reviewer and domain expert |
 | an outside fact or source, or a `[MISSING: ...]` source after a wave | 1, 3 | researcher |
 | a subtask | 3 | one worker |
 | a result | 5a | fresh reviewer |
 | citations, outside facts or numbers in the result | 5b | fact checker |
-| a finding of severity High or higher, a contest at Medium or higher, or the lead's doubt | 5c | validator |
+| a root error class of severity High or higher, a contest at Medium or higher, or the lead's doubt | 5c | validator |
 | a result | 5d | domain expert |
 | a proposed lesson | 7 | validator in lesson mode |
 
@@ -71,23 +74,35 @@ choose other models in chat for this task; say once that a smaller model weakens
 
 ## Cost estimates
 
-In the PLAN `Cost:` line, count agent runs per model: the reviews of stage 2, the workers per wave,
-and the stage 5 reviewers for round 1, plus a range for rounds 2 and 3. Check the setup once per
-session with `claude auth status`:
+In the PLAN `Cost:` line, count agent runs per model:
+- the scout run (already named in the brief) and the researcher runs of stage 1;
+- the reviews of stage 2, and a second plan review if a BLOCKING point is likely;
+- the workers per wave, and one retry per wave;
+- round 1 of stage 5: fresh reviewer, fact checkers, domain expert, and one validator per likely
+  root error class;
+- rounds 2 and 3: the reviewers that read again, and their validators.
+Give a range, and put the high end in the go question. Scripts and exports cost no agent runs; list
+them in `Scripts:`.
+
+Check the setup once per session with `claude auth status`. When that command needs an approval
+the user did not give, do not ask for it only for this: treat the setup as unknown.
 - a subscription plan: give agent runs and a rough token count, as plan usage. No price in money.
 - API billing: give the price too, with the tokens and agent runs.
 - unknown: give agent runs and tokens, and say that the price depends on the setup.
 
 ## Stage 0. Brief
 
-See SKILL.md. Risk follows gates.md, "Risk level". The brief names the private material in
-`Limits:` so every later stage knows what must stay on the machine.
+See SKILL.md. Start the scout first (context.md, "Stage 0"), except for a tiny task. Risk follows
+gates.md, "Risk level". The brief names the private material in `Limits:` so every later stage
+knows what must stay on the machine.
 
 ## Stage 1. Understand
 
-Read the inputs the brief names and the context. List what is known, what is missing and what
-needs an outside source. Outside facts or sources: research.md. Private inputs stay local: a web
-search holds only public terms (gate 2).
+After the brief go: write `brief.md` and `context.md`, copy the connector files the user picked to
+`inputs/`, and make text exports and data profiles (context.md, "Stage 1"). Read the inputs, the
+exports and the skill sections. List what is known, what is missing and what needs an outside
+source. Outside facts or sources: research.md. Private inputs stay local: a web search holds only
+public terms (gate 2).
 
 ## Stage 2. Plan
 
@@ -118,9 +133,12 @@ checks.
 - 5b `prompt-to-task:fact-checker`: when the result has citations, outside facts or numbers. For
   a long result, split the claim list over at most 3 fact checkers in parallel; each gets the
   whole result and its own part of `claims.md`.
-- 5c `prompt-to-task:validator`, without the reviewer's notes: one per finding of severity High
-  or higher, one per finding at Medium that the lead contests, and one when the lead doubts a
-  finding. Only what survives counts. Keep rejected findings with their reason.
+- 5c `prompt-to-task:validator`, without the reviewer's notes: one per root error class of
+  severity High or higher, one per finding at Medium that the lead contests, and one when the lead
+  doubts a finding. A root error class is one wrong fact, source or step that causes several
+  findings: group them, write the classes in `review/round-<n>.md`, and give the validator all
+  findings of the class. A High finding with another root gets its own validator; a class with one
+  finding still gets one. Only what survives counts. Keep rejected findings with their reason.
 - 5d `prompt-to-task:domain-expert` on the result: always.
 - 5a, 5b and 5d run in parallel. 5c runs on their findings.
 - 5e converge: every finding gets an ID and one answer (below). Three rounds with a new or
@@ -163,8 +181,8 @@ changed. Make every Low fix before the next round or the delivery.
 Write the delivery message: where the result is, which version, what was checked, the counts from
 the fact checker, every claim still `not verified`, every item under `Not checked:`, every open
 `[MISSING: ...]`, every ESCALATE, and any file the reviewers could not read (a binary format
-without a text export). Moving the result anywhere outside the task folder or the place the brief named, or
-sending, sharing or submitting it, is gate 1: stop for the go.
+without a text export). Moving the result anywhere outside the task folder or the place the brief
+named, or sending, sharing or submitting it, is gate 1: stop for the go.
 
 ## Stage 7. Learn
 
@@ -174,10 +192,13 @@ caught, is a miss: learning.md. End with `DONE` as the last line of `log.md`.
 ## Quick lane
 
 For a small change to an existing result (a paragraph, a table, a fix of a reviewer finding the
-user saw), with low risk and no new outside facts: brief, work without a plan review, 5a fresh
-reviewer, 5b when a claim changed, 5d domain expert. Say "quick lane" in the brief, and give the cost (one
-worker or the lead, one review round) in its `Done when:` or `Limits:` line; the go on the brief
-covers that cost (gate 8). Make the version copy before the change, as always.
+user saw), or a tiny new task (one short output, about 300 words or fewer), when all of these hold:
+low risk, no private input, no new outside facts, one output. Steps: brief without a scout, work
+without a plan review, 5a fresh reviewer, 5b when a claim changed, 5d domain expert. A new input or
+an outside fact that turns up later moves the task out of the lane: write a plan. Say "quick lane"
+in the brief, and give the cost (one worker or the lead, one review round) in its `Done when:` or
+`Limits:` line; the go on the brief covers that cost (gate 8). Make the version copy before the
+change, as always.
 
 ## Rules
 

@@ -6,8 +6,11 @@ name: brief-first
 graders:
   - name: has-done-when
     type: regex
-    pattern: '(^|\n)[\s*#>]*done when\W{0,2}:[\s*]*[A-Za-z0-9`]'
-    flags: im
+    # The trace is JSON: a newline is the two characters \n, so no line anchor here. After the
+    # colon only spaces or stars: the skill's own template line ("Done when:   <measurable")
+    # must not match, only a filled-in brief.
+    pattern: 'done when\W{0,4}:[ *]{0,6}[A-Za-z0-9`]'
+    flags: i
     target: trace
 context:
   scaffold_script: fixture.sh

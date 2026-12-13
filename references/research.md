@@ -19,5 +19,9 @@ prove.
 6. **Check.** The fact checker checks the result, not the table alone: it finds the sources itself
    (stage 5b).
 
+Rules, lists and statuses that change over time carry two dates in `facts.md`: the date the source
+states and the date it was read. An installed skill's rule wins over a web result, unless the
+user's current source says otherwise; a difference is a question to the user.
+
 The user's own sources (a reference list, a folder of papers) count as inputs. Add them to
 `facts.md` with the type `user`; the fact checker still checks that they support the claim.
