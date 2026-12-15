@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README: a diagram of the pipeline and its agents (`docs/pipeline.svg`, drawn by
+  `docs/make-diagrams.py`). No change in behaviour.
+
 ## 0.4.0 (2026-12-15)
 
 Works outside Claude Code. Not yet tested in Cowork or chat. Tested in Claude Code: one short task

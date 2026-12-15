@@ -43,6 +43,13 @@ who did not make it.
 
 ## How it works
 
+<p align="center">
+  <img src="docs/pipeline.svg" width="760" alt="The pipeline. You give a task. A scout maps your folder and the skills that fit. Stage 0: brief, waits for you on high risk or an open question. Stage 1: understand, with a researcher only for outside facts, who never sees your files. Stage 2: plan, checked by the plan reviewer and the domain expert. The plan with the verdicts always waits for your go. Stage 3: work in waves of at most 5 parallel workers, who each write only their own file. The lead checks each wave, starts the next one, and merges the parts after the last one. Stage 4: prove. Stage 5: review by a fresh reviewer, a fact checker when there are facts or numbers, and a domain expert. A validator tries to disprove each serious finding. The lead answers every finding, and a next round follows when needed, at most 3. Stage 6: deliver, and your word each time to send, share or submit. Stage 7: learn.">
+</p>
+
+The diagram shows a full task with separate agents. A small task takes the quick lane: no scout and no
+plan review.
+
 | Stage | What happens | Who |
 |---|---|---|
 | 0. Brief | A scout maps your folder and the installed skills that fit. Then goal, audience, deliverable, context, limits, done-when checks, risk. You confirm. | the scout, the lead |
@@ -273,6 +280,7 @@ Open an issue at https://github.com/Klinterm/prompt-to-task/issues.
 | `references/context.md` | Scout, skills, connectors, text exports, large data. |
 | `references/learning.md` | Lessons from misses. |
 | `agents/` | The eight agents. |
+| `docs/` | The diagram above, and the script that draws it. |
 | `evals/` | Behaviour tests. |
 | `TESTING.md` | The acceptance test before a release. |
 

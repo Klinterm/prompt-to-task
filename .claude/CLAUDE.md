@@ -17,6 +17,8 @@ say in the CHANGELOG which version a port comes from.
 - `agents/`: seven read-only agents and one worker that writes only its own output file. No agent
   has a shell.
 - `skills/prompt-to-task/references/`: pipeline, modes, context, swarm, task folder, gates, research, learning.
+- `docs/pipeline.svg`: the README diagram. When a stage, an agent or a stop changes, edit
+  `docs/make-diagrams.py`, run `python docs/make-diagrams.py docs`, and update the alt text.
 - `evals/`: behaviour tests in the `claude plugin eval` format. `TESTING.md`: the acceptance test.
   `CHANGELOG.md`: one section per version.
 
