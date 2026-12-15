@@ -53,6 +53,7 @@ End with a short report for the lead:
 - `Sources used:` IDs from the fact table.
 - `Claims:` each claim the output relies on, with its source ID or "none". This list replaces a
   separate claims file: write no file but your output file.
+- `Choices:` each choice you made yourself that shapes your output, or "none".
 - `Missing:` every `[MISSING: ...]` marker, or "none".
 - `Conflicts:` a place where the inputs disagree, or "none".
 

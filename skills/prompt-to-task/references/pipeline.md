@@ -110,8 +110,7 @@ plan. Check their reports:
   means: every done-when item has a subtask and a planned proof, and every subtask has its inputs,
   its output file and its check. `Ready: no` counts as BLOCKING.
 - A BLOCKING point: change the plan and review again, at most twice; then stop for the user.
-Write the plan to `plan.md`. Show it with its `Cost:` line and the `Assumed:` lines of the brief,
-and wait for the go.
+Write the plan to `plan.md`. Show it with its `Cost:` line and wait for the go.
 
 ## Stage 3. Work and integrate
 
@@ -196,12 +195,12 @@ changed. Make every Low fix before the next round or the delivery.
 ## Stage 6. Deliver
 
 Write the delivery message: where the result is, which version, each done-when item that is not
-met, not verified or met only by hand (with R numbers: the status of each one), the assumptions
-that shaped the result, what was checked, the counts from the fact checker, every claim still `not
-verified`, every item under `Not checked:`, every open `[MISSING: ...]`, every ESCALATE, and any
-file the reviewers could not read (a binary format without a text export). Moving the result
-anywhere outside the task folder or the place the brief named, or sending, sharing or submitting
-it, is gate 1: stop for the go.
+met, not verified or met only by hand (with R numbers: the status of each one), each choice you
+made yourself that shaped the result, what was checked, the counts from the fact checker, every
+claim still `not verified`, every item under `Not checked:`, every open `[MISSING: ...]`, every
+ESCALATE, and any file the reviewers could not read (a binary format without a text export).
+Moving the result anywhere outside the task folder or the place the brief named, or sending,
+sharing or submitting it, is gate 1: stop for the go.
 
 ## Stage 7. Learn
 
@@ -213,12 +212,12 @@ caught, is a miss: learning.md. End with `DONE` as the last line of `log.md`.
 For a small change to an existing result (a paragraph, a table, a fix of a reviewer finding the
 user saw), or a tiny new task (one short output, about 300 words or fewer), when all of these
 hold: low risk, no private input, no new outside facts, one output. Steps: a brief without a
-scout; the user's go; the work, without a plan review; 5a fresh reviewer, 5b when a claim changed,
-5d domain expert. A new input or an outside fact that turns up later moves the task out of the
-lane: write a plan. Say "quick lane" in the brief, and give the cost (one worker or the lead, one
-review round) in its `Done when:` or `Limits:` line; the go on the brief covers that cost (gate
-8). Make the version copy before the change, as always. A very short result also gets 5a and 5d,
-on purpose: two small runs.
+scout; the work, without a plan review; 5a fresh reviewer, 5b when a claim changed, 5d domain
+expert. A new input or an outside fact that turns up later moves the task out of the lane: write a
+plan. Say "quick lane" in the brief, and give the cost (one worker or the lead, one review round)
+in its `Done when:` or `Limits:` line; that line covers the cost (gate 8). Without an open
+question, start the work right after you show the brief: no extra stop. Make the version copy
+before the change, as always. A very short result also gets 5a and 5d, on purpose: two small runs.
 
 ## Rules
 

@@ -32,7 +32,7 @@ Mode:        <with separate reviewers | checked by me only, no independent revie
 The limits in the agent files (workers without web, the researcher without files) are documented
 for Claude Code. Unless your own context says that this session is Claude Code, treat them as not
 proven: on a task with private material, add to the brief's `Limits:` "the app may not enforce that
-workers stay off the web; they are told to". The go on the brief covers it.
+workers and reviewers stay off the web; they are told to". The go on the brief covers it.
 
 ## Temporary files
 
@@ -58,17 +58,18 @@ You are the only one who works and checks. The stops and the files stay. In shor
 - **1 Understand.** Show the export and profile commands (context.md) with the brief, so one go
   covers both. Do the research yourself (research.md). Private material: see "Searches"
   below.
-- **2 Plan.** Write the PLAN. `Waves:` is "one after the other", `Cost:` is "this session, no agent
-  runs", `Reviewers:` is "self-checked". Before you show it, check: does each done-when item have a
-  subtask and a proof; does each central claim have a planned source; is a required part missing;
-  what can fail. Wait for the go.
+- **2 Plan.** Write the PLAN. `Waves:` is "one after the other", `Cost:` is "this session, no
+  agent runs", `Reviewers:` is "self-checked". Before you show it, check: does each done-when item
+  have a subtask and a proof; does each central claim have a planned source;  is a required part
+  missing; what can fail. Wait for the go.
 - **3 Work.** Do the subtasks in order, one output file each, with the same shared inputs. Then
   integrate.
 - **4 Prove.** Unchanged.
 - **5 Self-check.** Three separate passes. Start each one by reading the whole result again from
   the file, not from memory, and write its findings to `review/round-<n>.md` before you fix
   anything:
-  1. errors, contradictions, gaps against the done-when checks, claims without support (FR);
+  1. errors, contradictions, gaps against the done-when checks, claims without support, and one
+     value used where the options or cases differ (FR);
   2. every citation, outside fact and number against its source, opened again (FC). A source you
      cannot open is NOT VERIFIED. Run the approved script behind each count, total and filter
      again on the input file, and compare its output with the result. A figure you cannot run

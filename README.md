@@ -48,12 +48,12 @@ who did not make it.
 </p>
 
 The diagram shows a full task with separate agents. A small task takes the quick lane: no scout, no
-plan review, and the go on the brief covers the cost. In chat, Claude does all these steps itself,
+plan review, and no extra stop when nothing is unclear. In chat, Claude does all these steps itself,
 in separate passes.
 
 | Stage | What happens | Who |
 |---|---|---|
-| 0. Brief | A scout maps your folder and the installed skills that fit. Then goal, audience, deliverable, context, limits, done-when checks, risk. You confirm. | the scout, the lead |
+| 0. Brief | A scout maps your folder and the installed skills that fit. Then goal, audience, deliverable, context, limits, done-when checks, risk. You confirm on high risk or an open question. | the scout, the lead |
 | 1. Understand | Copy the files you pick from connected services, make text exports of Word, PDF and spreadsheet files, profile large data files. Find outside facts and sources. | the lead, the researcher |
 | 2. Plan | Split the work into subtasks and waves, with a cost estimate. Two reviewers check it. You give the go. | plan reviewer, domain expert |
 | 3. Work | Workers write their subtasks in parallel waves. The lead checks each wave and merges the parts. | workers, the lead |
@@ -70,8 +70,8 @@ A vague request gives a vague result. So before any work starts:
 
 1. **Clear checks.** Your request becomes a few checks that a reader can do. Long work, or work with
    many outside rules, gets a numbered list: R1, R2, R3. Each one has a check and a proof.
-2. **At most three questions.** Claude looks in your files first. What it still fills in itself is
-   shown under `Assumed:`, so you can correct it. Your go accepts the rest.
+2. **At most three questions.** Claude looks in your files first. Each question comes with a
+   proposed answer. The delivery message names every choice that Claude made itself.
 3. **Nothing drops out.** The plan links every check to a subtask and a proof. The delivery message
    names each one that is not met or not verified.
 4. **Complete agent prompts.** An agent never sees your chat. Each prompt follows a fixed template
@@ -289,7 +289,7 @@ Open an issue at https://github.com/Klinterm/prompt-to-task/issues.
 | `references/task-folder.md` | Layout, setup, versions, log, resume. |
 | `references/gates.md` | Risk levels and the gates that always stop. |
 | `references/research.md` | Outside facts and the fact table. |
-| `references/prompting.md` | Requirements, questions and assumptions, agent prompts. |
+| `references/prompting.md` | Checks, questions, agent prompts. |
 | `references/modes.md` | What changes without agents, a lasting folder or scripts. |
 | `references/context.md` | Scout, skills, connectors, text exports, large data. |
 | `references/learning.md` | Lessons from misses. |

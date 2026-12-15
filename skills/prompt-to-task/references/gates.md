@@ -49,7 +49,7 @@ High risk stops after the brief for the user's go.
    a self-check pass that was not done.
 7. **Overwrite.** A change to an existing file of the user, without a version copy.
 8. **Cost.** A run beyond the `Cost:` line of the plan that the user approved. In the quick lane,
-   the go on the brief covers one worker and one review round; more needs a new yes.
+   the brief covers one worker and one review round; more needs a new yes.
 9. **Not verified on a central claim.** A claim the result relies on is `NOT FOUND`, `WRONG`,
    `OVERSTATED`, `UNSOURCED` or `NOT VERIFIED` after the review. Show all such claims in one list,
    so the user decides once for the whole list or per claim: remove, weaken, or keep it marked.

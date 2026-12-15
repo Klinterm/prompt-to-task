@@ -1,6 +1,6 @@
 # Prompting: clear requirements, complete agent prompts
 
-Read always at stage 0. Part A turns the request into clear checks, questions and assumptions.
+Read always at stage 0. Part A turns the request into clear checks and questions.
 Part B says what each agent gets. A weak request or a weak prompt gives a weak result, however
 good the reviewers are.
 
@@ -33,7 +33,7 @@ good the reviewers are.
      number the checks then, and write them back into `brief.md`, so every later agent gets them.
 
    "Done-when item" in the other files means a plain check or a numbered requirement.
-4. **Question or assumption.**
+4. **Questions and gaps.**
    - A question goes in `Open:`, at most 3, only when the answer changes the approach, the content
      that decides success, or a legal or money point. Ask each with the answer you would choose.
      That answer must let the work finish: a concrete proposal, marked as one, not a gap to fill
@@ -42,17 +42,15 @@ good the reviewers are.
      deadline to ask for, a role), never a fact: a missing fact (a figure, a name, a date that
      already exists) stays `[MISSING: ...]`. Every proposal that ends up in the result is listed
      in the delivery message to confirm.
-   - Everything else goes in `Assumed:` with the value you chose: `no budget given: at most 50
-     euro`. At most 5, the ones that change the result most first.
-   - Show `Assumed:` again with the plan, with this sentence in the user's language: "Your go
-     also accepts these assumptions. Correct any of them." The quick lane has no plan: its brief
-     ends with that sentence and waits for the go.
-   - Over a limit: the question with the least effect becomes an assumption, and the assumption
-     with the least effect goes to `brief.md` only. Say how many are there.
+   - Every other gap stays open until the work reaches it. Do not settle it in the brief: an early
+     simplification steers the plan and the reviewers. During the work, look it up in the inputs.
+     When it differs per option or per case (a count per date, a price per supplier), work it out
+     for each one. When two readings stay possible and give another conclusion, show both.
+   - The delivery message names each choice you made yourself that shaped the result.
 5. **Out of scope** goes in `Limits:` when a reader could expect it.
 
-In the quick lane: plain checks, at most 2 assumptions, and a question only when the work cannot
-start without it.
+In the quick lane: plain checks, and a question only when the work cannot start without it. A gap is
+handled the same way: looked up during the work, and named in the delivery message.
 
 ## B. Agent prompts
 
@@ -86,7 +84,7 @@ Done when:    <the one check; stop when it is met>
 | scout | the request, the absolute work folder, the absolute skill paths | |
 | researcher | numbered questions in public terms, the scope, what each answer is for in public terms | files, the brief, private material |
 | plan reviewer, domain expert (stage 2) | the brief, the plan, the task folder, `Skills:` | |
-| fresh reviewer | the brief, the result, `shared/outline.md`, `Deviations from the plan:`, `claims.md`, `facts.md`, `Skills:` | |
+| fresh reviewer | the brief, the result, the input files the result draws on, `shared/outline.md`, `Deviations from the plan:`, `claims.md`, `facts.md`, `Skills:` | |
 | fact checker | the brief, the result, `claims.md`, `facts.md`, the scope; each one masked when it holds private material (gate 2) | `Skills:`, the unmasked files |
 | domain expert (stage 5) | the brief, the result, the task folder, `claims.md`, `Skills:` | |
 | validator | one finding or one root error class, the brief and the result, masked like the fact checker's | the reviewer's notes, `Skills:`, the unmasked files |

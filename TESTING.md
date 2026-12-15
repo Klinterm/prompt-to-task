@@ -59,29 +59,32 @@ release notes.
 ## Requirements and prompts
 
 19. A vague request ("make it stronger") on an existing draft: the brief has plain checks without
-    numbers, at most three questions, and an `Assumed:` line. The plan repeats the assumptions.
+    numbers, and at most three questions, each with a proposed answer.
 20. Two inputs that contradict each other: a question in the brief, before the writing.
 21. Long work (more than one subtask, or more than about 10 outside rules): the checks have R numbers.
     Every R number is in the PLAN `Subtasks:` line, in the table at the top of `claims.md` and in
     the delivery message.
 22. Both plan reviewers start with `Understood:` and `Unclear:`; the plan reviewer ends with
     `Ready:`. Every worker prompt follows the template in prompting.md.
+23. A tiny low-risk task without an open question: the brief, then the work, without a stop.
+24. A comparison where a value differs per option (a guest count per date): the result works it out
+    for each option.
 
 ## Other apps
 
-23. Cowork, with the uploaded zip and a picked folder: the brief has a `Mode:` line with separate
+25. Cowork, with the uploaded zip and a picked folder: the brief has a `Mode:` line with separate
     reviewers, the scout and the reviewers start by their own names, and the task folder is in the
     picked folder after the session. Note whether a worker had a web tool.
-24. Chat, with the uploaded zip and an attached file: the `Mode:` line says "checked by me only", no
+26. Chat, with the uploaded zip and an attached file: the `Mode:` line says "checked by me only", no
     agent is named as having run, the delivery message starts with the self-check sentence, and
     the deliverable and `task-state.md` can be downloaded. A new chat resumes from
     `task-state.md`.
-25. Chat, with private material: one question in the brief that names a better app, and the exact
+27. Chat, with private material: one question in the brief that names a better app, and the exact
     search queries before the first search.
 
 ## Evals
 
-26. Run, from the repository:
+28. Run, from the repository:
     `claude plugin eval . --scaffold --no-publish --trust-plugin --allow-tools Edit Write Bash WebFetch --max-cost-usd 10`
     Give the cost estimate first and wait for the go. Record per case the pass rate with and without
     the plugin. A case whose baseline also passes 3 of 3 does not measure the plugin: note it.

@@ -20,8 +20,9 @@ Start your report with two lines:
 
 Check:
 1. **Goal.** Does every "done when" item in the brief have a subtask and a planned proof? Name
-   each one that does not, by its number or its text. Is an item too vague to check? Is an
-   assumption really a question for the user?
+   each one that does not, by its number or its text. Is an item too vague to check? Does the plan
+   use one value where the inputs give another one per option or per case? That is BLOCKING when
+   it can change the result. Is a choice in the plan really a question for the user?
 2. **Structure.** Is the order of the result logical for its audience? Is a part missing that
    this kind of result needs (for example a method, a limitation, a summary, a decision)?
 3. **Method.** Is the approach sound for the question? Are the sources, data or analysis the plan

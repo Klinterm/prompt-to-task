@@ -4,14 +4,14 @@
 
 Clear checks before work starts, and complete prompts for every agent.
 
-- New reference `prompting.md`. Part A: plain checks, at most three questions (each with an answer
-  that lets the work finish), and visible assumptions. Part B: the worker template, what each other
-  agent gets, and a check before a prompt is sent. The worker template moved here from `swarm.md`,
-  the reviewer inputs from `pipeline.md`.
+- New reference `prompting.md`. Part A: plain checks, and at most three questions, each with an
+  answer that lets the work finish. Part B: the worker template, what each other agent gets, and a
+  check before a prompt is sent. The worker template moved here from `swarm.md`, the reviewer inputs
+  from `pipeline.md`.
 - Numbered requirements (R1, R2) with a proof table, only for long work: more than one subtask, or
-  more than about 10 outside rules. A first build used them for all work and lost a blind comparison
-  with 0.4.0 on two short texts, so they were cut there.
-- The brief has `Assumed:`. The plan repeats it, and the go on the plan accepts the assumptions.
+  more than about 10 outside rules.
+- A value that differs per option or per case is worked out for each one. The plan reviewer and the
+  fresh reviewer check that, and the fresh reviewer now gets the input files.
 - Plan reviewers start with `Understood:` and `Unclear:`, and the plan reviewer ends with `Ready:`
   (ported from prompt-to-ship 2.43.0). Workers report what they understood, and stop on an
   incomplete prompt.
@@ -20,6 +20,12 @@ Clear checks before work starts, and complete prompts for every agent.
 - README: a diagram of the pipeline and its agents (`docs/pipeline.svg`, drawn by
   `docs/make-diagrams.py`).
 - The fact checker and the validator get masked copies of every file that holds private material.
+
+Blind comparison with 0.4.0, two judges per pair. Not a win: an earlier build got 1 of 8 votes on
+short tasks and 2 of 4 on a long application. After that, an extra stop in the quick lane and a
+field for assumptions in the brief were removed. The final build ran only the hardest short task,
+twice: it got 1 of 4 votes, and one of the two runs missed the best alternative that 0.4.0 found
+both times. The long task and the evals were not rerun on the final build.
 
 ## 0.4.0 (2026-12-15)
 
