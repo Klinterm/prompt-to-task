@@ -123,32 +123,33 @@ result is the deliverable. Before it replaces an existing file of the user, make
 
 ## Stage 4. Prove
 
-For each done-when item, give the evidence: a count, a list, a recomputed number, a quote of the
-requirement next to the place that meets it. It goes at the top of `claims.md`, with a status:
-`met`, `met (by hand)`, `not met` or `not verified`. Without R numbers: one line per check. With R
-numbers: a table.
+Two files, so that the lead's own verdicts never reach a reviewer who must judge fresh:
 
-```
-| R | Where it is met | Proof | Status |
-```
+- `proof.md`: per done-when item its evidence and a status: `met`, `met (by hand)`, `not met` or
+  `not verified`. Evidence is a count, a list, a recomputed number, or a quote of the requirement
+  next to the place that meets it. Short work: one line per check. With R numbers: a table,
+  `| R | Where it is met | Proof | Status |`. Only the lead, the fact checker and the user see it.
+- `claims.md`: the claim map. One row per claim the result relies on, with its source ID, dataset
+  or check, and a status (`sourced`, `computed`, `not verified`).
 
-Then the claim map in `claims.md`: one row per claim the result relies on, with its source ID,
-dataset or check, and a status (`sourced`, `computed`, `not verified`). A check that fails goes
-back to stage 3; do not start the review on a result that fails its own checks.
+A check that fails goes back to stage 3; do not start the review on a result that fails its own
+checks.
 
 A check that cannot run (a command that is not allowed, a missing tool) does not stop the task. For
 a short text or at most about 20 figures, count or recompute by hand with the working shown. The
-status is then `met (by hand)`, never plain `met`, and the fresh reviewer is asked to count again.
+status is then `met (by hand)`, never plain `met`, and the fact checker counts
+again (private figures: the "figures only" run of the fresh reviewer, context.md).
 More than that: the status is `not verified`. Go on to the review, and name each such check in the
 delivery message. The one exception is a check on a large data file: there the task stops
 (context.md).
 
 ## Stage 5. Layered review
 
-- 5a `prompt-to-task:fresh-reviewer`: always.
+- 5a `prompt-to-task:fresh-reviewer`: always. With private figures, also a second run with "figures
+  only" (context.md, "Masked copy").
 - 5b `prompt-to-task:fact-checker`: when the result has citations, outside facts or numbers. For
   a long result, split the claim list over at most 3 fact checkers in parallel; each gets the
-  whole result and its own part of `claims.md`.
+  whole result and its own part of `claims.md`, and the first one also gets the "by hand" checks.
 - 5c `prompt-to-task:validator`, without the reviewer's notes: one per root error class of
   severity High or higher, one per finding at Medium that the lead contests, and one when the lead
   doubts a finding. A root error class is one wrong fact, source or step that causes several

@@ -40,7 +40,7 @@ workers and reviewers stay off the web; they are told to". The go on the brief c
 - Say in the first brief that the files may be gone after this chat.
 - At delivery, give two downloads: the deliverable, and `task-state.md`. Give a new
   `task-state.md` also after the plan go and after each wave, because a closed chat can lose the
-  files. That one file holds the brief, the plan, `claims.md`, `log.md`, the answers of
+  files. That one file holds the brief, the plan, `claims.md`, `proof.md`, `log.md`, the answers of
   `CONTEXT.md` and any lesson. Say with it: it can hold private text, and the input files are not
   in it, so attach those again to resume.
 - A `task-state.md` the user uploads in a new chat: restore the files from it and offer to resume
@@ -68,8 +68,8 @@ You are the only one who works and checks. The stops and the files stay. In shor
 - **5 Self-check.** Three separate passes. Start each one by reading the whole result again from
   the file, not from memory, and write its findings to `review/round-<n>.md` before you fix
   anything:
-  1. errors, contradictions, gaps against the done-when checks, claims without support, and one
-     value used where the options or cases differ (FR);
+  1. errors, contradictions, gaps against the done-when checks, claims without support (FR). First
+     work out the answer again from the inputs alone, without your own proof, then compare;
   2. every citation, outside fact and number against its source, opened again (FC). A source you
      cannot open is NOT VERIFIED. Run the approved script behind each count, total and filter
      again on the input file, and compare its output with the result. A figure you cannot run

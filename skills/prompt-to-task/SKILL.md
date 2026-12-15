@@ -86,7 +86,7 @@ Cost:        <agent runs and their models (pipeline.md, "Cost estimates")>
 Reviewers:   <verdicts after the review>
 ```
 3. **Work** in waves of workers (swarm.md), then **integrate** the parts into one result.
-4. **Prove** each "done when" check with evidence, and fill `claims.md`.
+4. **Prove** each "done when" check with evidence: fill `proof.md` and `claims.md`.
 5. **Review in layers:** 5a fresh reviewer, 5b fact checker (citations, facts or numbers), 5c
    validator per root error class of severity High or higher, or a contest at Medium or higher,
    5d domain expert, 5e converge in at most 3 rounds (pipeline.md).

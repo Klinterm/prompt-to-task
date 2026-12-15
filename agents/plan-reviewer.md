@@ -38,7 +38,7 @@ Check:
    larger subtasks are often better than many small ones.
 8. **Private material.** Does the plan keep private inputs with workers only, and give the
    researcher questions in public terms? Does it say whether the fact checker may search the web
-   when the result holds private material (gate 2)?
+   when the task has private material (gate 2)?
 9. **Context used.** Does the plan use what the scout found: the templates, the earlier drafts,
    the skill rules? A rule in a skill section that no subtask or check covers is a point.
 10. **Scripts.** Does every count, total, filter or membership check on a large data file have a

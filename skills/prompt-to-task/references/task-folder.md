@@ -22,7 +22,9 @@ tasks/
     shared/glossary.md       terms every worker uses
     shared/outline.md        the structure of the deliverable
     facts.md                 outside facts and sources (research.md)
-    claims.md                claim map; with R numbers, the requirement table first (stage 4)
+    claims.md                claim map (stage 4)
+    proof.md                 evidence per done-when item; not for 5a and 5d (stage 4)
+    masked/                  masked copies for the agents with web tools (context.md)
     work/<ID>-<slug>.<ext>   one output per subtask
     result/                  the integrated deliverable, unless the brief names another place
     versions/v<N>/           copies before each change

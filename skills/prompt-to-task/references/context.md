@@ -96,12 +96,22 @@ folder sits in a synced folder, repeat the sync warning (task-folder.md, "Setup"
 
 ## Masked copy
 
-When the result holds private material and the user allowed web checks (gates.md, gate 2), the
-lead makes a masked copy of the result, the brief, `claims.md` and `facts.md` for the fact checker
-and the validator: private names, partners, figures, amounts and identifiers replaced by neutral
-labels, also inside the text. The claims to check stay readable. Totals, percentages and dates in
-the real file are checked by the lead, by hand for a few figures or with a script under the
-`Scripts:` go; the web reviewers get only the pass or fail result.
+When the task has private material, the fact checker and the validator get masked copies only,
+whatever the user answered at gate 2. The lead checks each file they need on its own: the result,
+the brief, `claims.md`, the "by hand" checks from `proof.md`, and `facts.md`. `proof.md` can quote
+a private figure that the result does not hold. The copies go in `masked/` in the task folder, and
+their prompts name only paths in that folder.
+
+An input file with private text never goes to them, not even masked: the "figures only" run below
+checks against it.
+
+Private names, partners, figures, amounts and identifiers become neutral labels, also inside the
+text. The claims to check stay readable. A figure behind a label cannot be recomputed there: the
+lead recomputes it in the real file, by hand for a few figures or with a script under the
+`Scripts:` go. A second, separate run of the fresh reviewer with "figures only" in its prompt
+checks it again: that agent has no web, so it reads the real files. Count that run in the `Cost:`
+line. The web agents get only the pass or fail result. For a lesson check, mask the one passage
+the same way.
 
 ## Final binary deliverable
 

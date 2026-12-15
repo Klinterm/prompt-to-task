@@ -12,22 +12,25 @@ good the reviewers are.
 2. **Make vague words checkable.** "Better", "short", "professional", "strong" become something a
    reader can check: a length, a count, a named rule, a comparison. Use what the files and the
    audience tell you. Cannot tell what the user means: step 4.
-3. **Write the checks** in the brief's `Done when:`. Short work gets a few plain checks, no numbers
-   and no table. Take the lightest check that proves it: one plain count command, a few figures
-   recomputed in the claim map, a reviewer's reading. Write a script only for a large data file
-   (context.md), or when there are too many figures to check by eye. "Looks good" is not a check.
-   Two checks that cannot both be met, or an input that contradicts one: a question.
+3. **Write the checks** in the brief's `Done when:`. Short work gets one line with two to four
+   plain checks: no numbers, no table. A check says what to test against which source ("every
+   option against every wish in the notes"). It never holds the answer, or one value that differs
+   per option or case ("64 seats"): a mistake in a check is invisible to every reviewer. Take the
+   lightest check that proves it: one plain count command, a few figures recomputed in the claim
+   map, a reviewer's reading. Write a script only for a large data file (context.md), or when
+   there are too many figures to check by eye. "Looks good" is not a check. Two checks that cannot
+   both be met, or an input that contradicts one: a question.
 
    **Long work gets numbered requirements:** a plan with more than one subtask, or more than about
    10 rules from an outside source (a call text, a template, a guideline). One line each, the
    user's own words first:
 
    ```
-   R1 <requirement> | check: <how it is proven>
+   R1 <requirement> | check: <what to test, against which source>
    ```
 
    - At most 8 lines in the chat. Many rules of one source are one line: `R3 follows the template
-     rules 4.1 to 4.12 | check: a table with one row per rule`. The rules go in `brief.md`.
+     rules 4.1 to 4.12 | check: each rule against the text`. The rules go in `brief.md`.
    - A number never changes its meaning. A new wish gets a new number. Only the user drops one.
    - Decide at stage 0, from the inputs. When the plan turns out to have more than one subtask,
      number the checks then, and write them back into `brief.md`, so every later agent gets them.
@@ -84,10 +87,11 @@ Done when:    <the one check; stop when it is met>
 | scout | the request, the absolute work folder, the absolute skill paths | |
 | researcher | numbered questions in public terms, the scope, what each answer is for in public terms | files, the brief, private material |
 | plan reviewer, domain expert (stage 2) | the brief, the plan, the task folder, `Skills:` | |
-| fresh reviewer | the brief, the result, the input files the result draws on, `shared/outline.md`, `Deviations from the plan:`, `claims.md`, `facts.md`, `Skills:` | |
-| fact checker | the brief, the result, `claims.md`, `facts.md`, the scope; each one masked when it holds private material (gate 2) | `Skills:`, the unmasked files |
-| domain expert (stage 5) | the brief, the result, the task folder, `claims.md`, `Skills:` | |
-| validator | one finding or one root error class, the brief and the result, masked like the fact checker's | the reviewer's notes, `Skills:`, the unmasked files |
+| fresh reviewer | the brief, the result, the input files the result draws on, `shared/outline.md`, `Deviations from the plan:`, `claims.md`, `facts.md`, `Skills:` | `proof.md`, a request to count or recompute |
+| fresh reviewer, figures only (private figures, context.md) | "figures only", the result, the input files, the "by hand" checks from `proof.md` | the other findings |
+| fact checker | the brief, the result, `claims.md`, the checks in `proof.md` marked "by hand", `facts.md`, the input files and sources that the claims cite, the scope; with private material only the copies in `masked/` (context.md) and input files without any private text | `Skills:`, the task folder, the unmasked files |
+| domain expert (stage 5) | the brief, the result, the input files, `claims.md`, `Skills:` | `proof.md` |
+| validator | one finding or one root error class, the brief and the result, masked like the fact checker's | the reviewer's notes, `Skills:`, the task folder, the unmasked files |
 | validator, lesson mode | the miss and the lesson in generic words, and the one passage it is about, masked | the whole result |
 
 Every reviewer also gets the lines of `tasks/CONTEXT.md` and `tasks/LESSONS.md` for its stage, and
@@ -104,6 +108,8 @@ Every prompt, each time:
 - the language of the report is named, because an agent does not see the request;
 - nothing points to the chat ("as discussed", "the earlier version");
 - a web agent gets no private text, not even inside the brief;
+- no extra task for the fresh reviewer or the domain expert next to their own checks: a request to
+  recount pulls them away from the reasoning;
 - no steer on a verdict: no "do not flag", no severity cap, no "the plan chose this, so it is
   fine".
 

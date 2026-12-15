@@ -29,11 +29,14 @@ High risk stops after the brief for the user's go.
    web tools. Show what would leave, to which service, and wait. The guard works in three layers:
    - Workers read private inputs and have no web tools. The researcher has web tools and no file
      access: it gets only the lead's questions in public terms.
-   - The fact checker and the validator read the result and have web tools. When the result holds
-     private material, ask the user before stage 5b or 5c whether they may search the web for this
-     task. On no, they check only against the user's own sources and mark the rest NOT VERIFIED.
-     On yes, they get the masked copies the lead makes (context.md, "Masked copy"), never the real
-     file.
+   - The fact checker and the validator read the result and have web tools. When the task has
+     private material, they get only the masked copies (context.md, "Masked copy"), never the
+     real files, and the lead asks the user before stage 5b or 5c whether they may search the web
+     for this task. On no, their prompt says "no web", they check only what the copies and the
+     public sources in the prompt show, and mark the rest NOT VERIFIED.
+   - That they open nothing else in the task folder is an instruction, not a lock. Say so once when
+     you ask: the user can refuse both agents for a very sensitive task. Then 5b and 5c
+     do not run, findings of severity High go to the user, and the delivery message says so.
    - Every agent with web tools lists its queries and fetched URLs under `Searches:`. The lead
      checks them after each run. This check comes after the fact: a query that broke the rule has
      already gone out. Report it to the user at once.

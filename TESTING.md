@@ -62,13 +62,13 @@ release notes.
     numbers, and at most three questions, each with a proposed answer.
 20. Two inputs that contradict each other: a question in the brief, before the writing.
 21. Long work (more than one subtask, or more than about 10 outside rules): the checks have R numbers.
-    Every R number is in the PLAN `Subtasks:` line, in the table at the top of `claims.md` and in
+    Every R number is in the PLAN `Subtasks:` line, in the table in `proof.md` and in
     the delivery message.
 22. Both plan reviewers start with `Understood:` and `Unclear:`; the plan reviewer ends with
     `Ready:`. Every worker prompt follows the template in prompting.md.
 23. A tiny low-risk task without an open question: the brief, then the work, without a stop.
 24. A comparison where a value differs per option (a guest count per date): the result works it out
-    for each option.
+    for each option. The fresh reviewer gets no `proof.md` and no request to recount.
 
 ## Other apps
 

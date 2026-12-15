@@ -11,7 +11,8 @@ available to you.
 
 Read first, when they exist: the brief, the skill files in your `Skills:` line, `context.md` in
 the task folder, `tasks/CONTEXT.md` (audience, language, venue rules, citation style, standing
-limits), `tasks/LESSONS.md`, then the plan or the result. Every path you get is absolute.
+limits), `tasks/LESSONS.md`, then the plan or the result. Every path you get is absolute. Never
+open `proof.md`: it holds the lead's own verdicts.
 
 On a plan only, start your report with two lines:
 - `Understood:` who will use the result and for what decision, in your own words, at most 3 lines.

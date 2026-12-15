@@ -1,6 +1,28 @@
 # Changelog
 
-## 0.5.0 (2026-12-15)
+## 0.5.1 (2026-12-15)
+
+The short path of 0.4.0 and the long path of 0.5.0 in one version. Short work gets a few plain
+checks; long work gets numbered requirements with a proof.
+
+- The fresh reviewer works out the answer from the inputs first, and reads the result after that. In
+  the quick-lane runs of the hall task, 0.4.0 and 0.5.0 made the same first mistake; the reviewers
+  of 0.4.0 caught it, those of 0.5.0 did not.
+- The proof per done-when item moves from `claims.md` to `proof.md`. The fresh reviewer and the
+  domain expert do not get it, so the lead's own "met" does not steer them.
+- The fact checker counts and recomputes; the fresh reviewer is never asked to.
+- Private material: the agents with web tools get only copies in `masked/`, also when the user says no
+  to web checks, and they open only the files their prompt names.
+- A check in the brief names what to test against which source, never the answer.
+
+Tested on two short advice tasks, two runs each, with two blind judges per pair: 5 votes for 0.5.1,
+3 for 0.4.0. A new printer task: 3 to 1, where one 0.4.0 run stopped on a script permission and
+delivered no page. The hall task: 2 to 2. The 0.5.1 reviewer read the inputs first in both hall runs,
+but in one of them it still missed the better option. So the new reviewer rule is not a proven gain.
+The samples are small. The tests ran before the last privacy changes (`masked/`, "figures only").
+Not tested on 0.5.1: long work, the evals, and real Cowork and chat sessions.
+
+## 0.5.0 (2026-12-15, not released on its own)
 
 Clear checks before work starts, and complete prompts for every agent.
 

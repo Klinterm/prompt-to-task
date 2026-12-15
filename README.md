@@ -127,7 +127,7 @@ Parallel workers are fast, but they drift apart. prompt-to-task keeps them in li
 | `prompt-to-task:scout` | Maps your folder and the fitting skills before the brief: inputs, templates, drafts, data, rules. | no |
 | `prompt-to-task:plan-reviewer` | Checks the plan: structure, method, split, evidence, cost. | no |
 | `prompt-to-task:domain-expert` | Checks fit with goal, audience and field. Reads as a demanding peer reviewer. | no |
-| `prompt-to-task:fresh-reviewer` | Reads only the result and the brief. Finds errors, gaps, contradictions, unsupported claims. | no |
+| `prompt-to-task:fresh-reviewer` | Works out the answer from your files first, then reads the result. Finds errors, gaps, contradictions, unsupported claims. | no |
 | `prompt-to-task:fact-checker` | Checks every citation, fact and number against its source. | no |
 | `prompt-to-task:validator` | Tries to disprove each serious finding, and each new lesson. | no |
 | `prompt-to-task:researcher` | Finds outside facts and sources on the web. Gets only questions, never your files. | no |
@@ -159,8 +159,9 @@ Invented or misused references are the biggest risk in research writing. So:
 - You name private material once, in `tasks/CONTEXT.md` or in the brief.
 - Workers read your files but have no web access. The researcher searches the web but never sees
   your files: it gets only questions in public terms.
-- The fact checker and the validator read the result and search the web. When the result holds
-  private material, you are asked first whether they may search for this task.
+- The fact checker and the validator can search the web. With private material they get only masked
+  copies: neutral labels replace names and figures. You are asked first whether they may search.
+  That they open only those copies is an instruction, not a technical lock.
 - Every agent with web access lists its queries and the pages it opened. The lead checks them after
   each run. This is a check after the fact, not a filter: a query that broke the rule has already
   gone out, and you are told at once.
@@ -185,8 +186,8 @@ tasks/
   CONTEXT.md            audience, language, style, citation style, venue rules, private material
   LESSONS.md            lessons from earlier tasks
   2026-12-13-literature-review/
-    brief.md  context.md  plan.md  log.md  facts.md  claims.md
-    inputs/   exports/   scripts/   shared/   work/   result/   versions/   review/
+    brief.md  context.md  plan.md  log.md  facts.md  claims.md  proof.md
+    inputs/   exports/   scripts/   shared/   work/   result/   versions/   review/   masked/
 ```
 
 - `versions/` holds a copy before every change, so you can always go back.
