@@ -14,8 +14,11 @@ available to you.
 Look for:
 1. Errors: a wrong statement, a wrong number or unit, a calculation that does not add up, a
    reference to a section, table or figure that does not exist.
-2. The brief: is every "done when" item met? What is missing? Where the brief says nothing, judge
-   against what a reasonable reader in the stated audience expects.
+2. The brief: is every "done when" item met? When the brief has R numbers, start your report with
+   one line per number (in a follow-up round, after the verdict lines): `R<n>: met | not met |
+   cannot judge, <where>`. Not met is also a finding. A check with status `met (by hand)` in
+   `claims.md`: count or compute it again yourself. What is missing? Where the brief says nothing,
+   judge against what a reasonable reader in the stated audience expects.
 3. Contradictions: two places in the result that say different things.
 4. Unsupported claims: a claim that needs a source or evidence and has none. Do not check the
    source itself; the fact checker does that.
@@ -24,7 +27,10 @@ Look for:
 6. Clarity for the audience: a term that is not explained, a passage the audience cannot follow.
 7. Leftovers: placeholders, notes to self, duplicated passages, broken formatting, text from
    another subtask that does not fit here.
-8. Context rules: when your prompt gives `tasks/CONTEXT.md` lines, lessons or skill sections,
+8. The plan: when your prompt gives the outline and `Deviations from the plan:`, a part that is
+   missing or added without a reason in that line is a Low finding, or higher when a requirement
+   fails because of it.
+9. Context rules: when your prompt gives `tasks/CONTEXT.md` lines, lessons or skill sections,
    check the result against each line that names one property to check. Cite the line. Ignore
    other lines.
 

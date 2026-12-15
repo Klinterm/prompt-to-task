@@ -50,17 +50,18 @@ workers stay off the web; they are told to". The go on the brief covers it.
 
 You are the only one who works and checks. The stops and the files stay. In short:
 
-- **0 Brief.** Map the folder and the fitting skills yourself (context.md, without the scout;
-  `scout: none`). High risk or private material: put in `Open:` that an app with separate
-  reviewers and a lasting folder (Cowork, Claude Code) is the better place, and that files here go
-  to a sandbox when they are temporary. One question, one stop; the user decides.
+- **0 Brief.** Use prompting.md, part A, in full; part B is for agents. Map the folder and the
+  fitting skills yourself (context.md, without the scout; `scout: none`). High risk or private
+  material: put in `Open:` that an app with separate reviewers and a lasting folder (Cowork,
+  Claude Code) is the better place, and that files here go to a sandbox when they are temporary.
+  One question, one stop; the user decides. It does not count toward the 3 questions.
 - **1 Understand.** Show the export and profile commands (context.md) with the brief, so one go
   covers both. Do the research yourself (research.md). Private material: see "Searches"
   below.
 - **2 Plan.** Write the PLAN. `Waves:` is "one after the other", `Cost:` is "this session, no agent
   runs", `Reviewers:` is "self-checked". Before you show it, check: does each done-when item have a
-  subtask; does each central claim have a planned source; is a required part missing; what can
-  fail. Wait for the go.
+  subtask and a proof; does each central claim have a planned source; is a required part missing;
+  what can fail. Wait for the go.
 - **3 Work.** Do the subtasks in order, one output file each, with the same shared inputs. Then
   integrate.
 - **4 Prove.** Unchanged.
@@ -69,17 +70,18 @@ You are the only one who works and checks. The stops and the files stay. In shor
   anything:
   1. errors, contradictions, gaps against the done-when checks, claims without support (FR);
   2. every citation, outside fact and number against its source, opened again (FC). A source you
-     cannot open is NOT VERIFIED. Run the approved script behind each count, total and filter again on the
-     input file, and compare its output with the result. A figure you cannot run again is NOT
-     VERIFIED;
-  3. fit with the audience, the skill rules and the rules in CONTEXT.md, read as a critical judge
-     of this kind of work (DE).
-  Try to disprove each finding of severity High or higher before you act on it. Fix, then do one
-  full pass over the new version. A finding of severity Medium or higher that is still open goes to
-  the user (gate 4). CONTEST does not exist here: you cannot settle your own objection.
+     cannot open is NOT VERIFIED. Run the approved script behind each count, total and filter
+     again on the input file, and compare its output with the result. A figure you cannot run
+     again is NOT VERIFIED. A few figures checked by hand (pipeline.md, stage 4): do them again,
+     and keep "by hand" in the status;
+  3. fit with the audience, the skill rules and the
+     rules in CONTEXT.md, read as a critical judge of this kind of work (DE). Try to disprove each
+     finding of severity High or higher before you act on it. Fix, then do one full pass over the
+     new version. A finding of severity Medium or higher that is still open goes to the user (gate
+     4). CONTEST does not exist here: you cannot settle your own objection.
 - **6 Deliver.** The message starts with this, in the user's language: "I checked this myself. No
-  separate reviewer read it." Never write "reviewed". Offer the next step: open the result in an app with separate reviewers
-  and ask for the review stage only.
+  separate reviewer read it." Never write "reviewed". Offer the next step: open the result in an app
+  with separate reviewers and ask for the review stage only.
 - **7 Learn.** There is no validator. Show the lesson as "not validated", and store it on the
   user's yes.
 - **Quick lane** (pipeline.md): brief, work, then the three passes in one full reread (scripts run
@@ -97,5 +99,6 @@ copy does not help: you have read the original. On a task with private material:
 ## Asked for the review stage only
 
 A finished result and its brief or `task-state.md`, in mode team: write a brief with the result as
-input, skip stages 1 to 3, then run stages 4 to 6. The `Cost:` line goes in the brief, and its go
+input and its checks (prompting.md, part A; keep the old R numbers when there are any),
+skip stages 1 to 3, then run stages 4 to 6. The `Cost:` line goes in the brief, and its go
 covers one review round.

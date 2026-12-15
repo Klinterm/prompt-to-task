@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.0 (2026-12-15)
+
+Clear checks before work starts, and complete prompts for every agent.
+
+- New reference `prompting.md`. Part A: plain checks, at most three questions (each with an answer
+  that lets the work finish), and visible assumptions. Part B: the worker template, what each other
+  agent gets, and a check before a prompt is sent. The worker template moved here from `swarm.md`,
+  the reviewer inputs from `pipeline.md`.
+- Numbered requirements (R1, R2) with a proof table, only for long work: more than one subtask, or
+  more than about 10 outside rules. A first build used them for all work and lost a blind comparison
+  with 0.4.0 on two short texts, so they were cut there.
+- The brief has `Assumed:`. The plan repeats it, and the go on the plan accepts the assumptions.
+- Plan reviewers start with `Understood:` and `Unclear:`, and the plan reviewer ends with `Ready:`
+  (ported from prompt-to-ship 2.43.0). Workers report what they understood, and stop on an
+  incomplete prompt.
+- A check uses the lightest proof. A check that cannot run no longer stops the task: the status says
+  "by hand" or "not verified". Large data files still need the script.
+- README: a diagram of the pipeline and its agents (`docs/pipeline.svg`, drawn by
+  `docs/make-diagrams.py`).
+- The fact checker and the validator get masked copies of every file that holds private material.
+
 ## 0.4.0 (2026-12-15)
 
 Works outside Claude Code. Not yet tested in Cowork or chat. Tested in Claude Code: one short task

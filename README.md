@@ -43,6 +43,14 @@ who did not make it.
 
 ## How it works
 
+<p align="center">
+  <img src="docs/pipeline.svg" width="760" alt="The pipeline. You give a task. A scout maps your folder and the skills that fit. Stage 0: brief, waits for you on high risk or an open question. Stage 1: understand, with a researcher only for outside facts, who never sees your files. Stage 2: plan, checked by the plan reviewer and the domain expert. The plan with the verdicts always waits for your go. Stage 3: work in waves of at most 5 parallel workers, who each write only their own file. The lead checks each wave, starts the next one, and merges the parts after the last one. Stage 4: prove. Stage 5: review by a fresh reviewer, a fact checker when there are facts or numbers, and a domain expert. A validator tries to disprove each serious finding. The lead answers every finding, and a next round follows when needed, at most 3. Stage 6: deliver, and your word each time to send, share or submit. Stage 7: learn.">
+</p>
+
+The diagram shows a full task with separate agents. A small task takes the quick lane: no scout, no
+plan review, and the go on the brief covers the cost. In chat, Claude does all these steps itself,
+in separate passes.
+
 | Stage | What happens | Who |
 |---|---|---|
 | 0. Brief | A scout maps your folder and the installed skills that fit. Then goal, audience, deliverable, context, limits, done-when checks, risk. You confirm. | the scout, the lead |
@@ -56,7 +64,19 @@ who did not make it.
 
 The "lead" is the main Claude session. It owns the result and starts every agent.
 
-In chat, Claude does all these steps itself, in separate passes.
+## A clear request first
+
+A vague request gives a vague result. So before any work starts:
+
+1. **Clear checks.** Your request becomes a few checks that a reader can do. Long work, or work with
+   many outside rules, gets a numbered list: R1, R2, R3. Each one has a check and a proof.
+2. **At most three questions.** Claude looks in your files first. What it still fills in itself is
+   shown under `Assumed:`, so you can correct it. Your go accepts the rest.
+3. **Nothing drops out.** The plan links every check to a subtask and a proof. The delivery message
+   names each one that is not met or not verified.
+4. **Complete agent prompts.** An agent never sees your chat. Each prompt follows a fixed template
+   and is checked before it is sent. The two plan reviewers first say what they understood. A
+   different reading is fixed before any work starts.
 
 ## Finding the right context
 
@@ -269,12 +289,19 @@ Open an issue at https://github.com/Klinterm/prompt-to-task/issues.
 | `references/task-folder.md` | Layout, setup, versions, log, resume. |
 | `references/gates.md` | Risk levels and the gates that always stop. |
 | `references/research.md` | Outside facts and the fact table. |
+| `references/prompting.md` | Requirements, questions and assumptions, agent prompts. |
 | `references/modes.md` | What changes without agents, a lasting folder or scripts. |
 | `references/context.md` | Scout, skills, connectors, text exports, large data. |
 | `references/learning.md` | Lessons from misses. |
 | `agents/` | The eight agents. |
+| `docs/` | The diagram above, and the script that draws it. |
 | `evals/` | Behaviour tests. |
 | `TESTING.md` | The acceptance test before a release. |
+
+## Credits
+
+Some ideas for clear requests and prompts come from
+[prompt-master](https://github.com/nidhinjs/prompt-master) (MIT). The text here is our own.
 
 ## License
 

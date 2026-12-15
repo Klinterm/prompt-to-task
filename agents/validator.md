@@ -26,7 +26,8 @@ Verdict, with the reason:
 
 ## Lesson mode
 
-When your prompt says "lesson mode", you get a miss, the result it was in and a proposed lesson.
+When your prompt says "lesson mode", you get a miss, the passage it was in (masked when
+private) and a proposed lesson.
 Try to reject the lesson. Answer four questions:
 1. Does the miss exist as described? Quote it.
 2. Would the lesson, applied at its stage, have caught this miss? Say how.

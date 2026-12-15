@@ -1,8 +1,8 @@
 # The pipeline
 
-The one home for stages 0 to 7. Read it once per task. SKILL.md has the summary; gates.md has the
-gates; swarm.md has the workers; task-folder.md has the files; modes.md has what changes without
-agents.
+The one home for stages 0 to 7. Read it once per task. SKILL.md has the summary; prompting.md has
+the requirements and the agent prompts; gates.md has the gates; swarm.md has the workers;
+task-folder.md has the files; modes.md has what changes without agents.
 
 ## Terms
 
@@ -38,15 +38,7 @@ or a contest at Medium or higher, decides the validator (5c).
 
 ## What each reviewer gets
 
-Never the chat. Never a steer: no "do not flag", no severity cap, no "the plan chose this, so it
-is fine". Always: the brief, and in stage 2 the plan; in stage 5 the path of the integrated result,
-`claims.md` and `facts.md` when they exist, and the lines of `tasks/CONTEXT.md` and
-`tasks/LESSONS.md` for that stage, the `Skills:` line (context.md) for the plan reviewer, the
-fresh reviewer and the domain expert (the fact checker and the validator check sources, not skill
-rules), and text exports instead of binary files. Every path is absolute. In a follow-up round: the
-findings answered FIX or CONTEST with their evidence, and the request to start the report with one
-verdict line per such finding:
-`<ID>: FIXED | NOT FIXED | CONTEST ACCEPTED | CONTEST REJECTED, <evidence>`.
+The table in prompting.md, part B, with its check before you send.
 
 Reviewers are read-only. The lead writes their reports to `review/round-<n>.md`.
 
@@ -86,7 +78,8 @@ Give a range, and put the high end in the go question. Scripts and exports cost 
 them in `Scripts:`.
 
 Check the setup once per session with `claude auth status`, only where that command exists. When it
-needs an approval the user did not give, do not ask for it only for this: treat the setup as unknown.
+needs an approval the user did not give, do not ask for it only for this: treat the setup as
+unknown.
 - a subscription plan: give agent runs and a rough token count, as plan usage. No price in money.
 - API billing: give the price too, with the tokens and agent runs.
 - unknown: give agent runs and tokens, and say that the price depends on the setup.
@@ -110,23 +103,46 @@ only public terms (gate 2).
 Write the PLAN block (SKILL.md). Split the work into subtasks (swarm.md, "Split"). Write the
 shared inputs first: a glossary of key terms, an outline with section numbers, and the fact table
 from stage 1. Start the plan reviewer and the domain expert in parallel, with the brief and the
-plan. A BLOCKING point: change the plan and review again, at most twice; then stop for the user.
-Write the plan to `plan.md`. Show it with its `Cost:` line and wait for the go.
+plan. Check their reports:
+- **Understood.** Each starts with `Understood:` and `Unclear:`. Another reading than the goal, or
+  an unclear point that changes the approach, counts as BLOCKING.
+- **Ready.** The plan reviewer ends with `Ready: yes` or `Ready: no, <what is missing>`. Ready
+  means: every done-when item has a subtask and a planned proof, and every subtask has its inputs,
+  its output file and its check. `Ready: no` counts as BLOCKING.
+- A BLOCKING point: change the plan and review again, at most twice; then stop for the user.
+Write the plan to `plan.md`. Show it with its `Cost:` line and the `Assumed:` lines of the brief,
+and wait for the go.
 
 ## Stage 3. Work and integrate
 
 Run the waves (swarm.md). After the last wave, the lead integrates: one voice, the glossary terms,
 one numbering, working cross-references, no duplicates, every `[MISSING: ...]` marker either
-filled with a source or kept and listed. The integrated result is the deliverable. Before it
-replaces an existing file of the user, make a version copy (task-folder.md, "Versions").
+filled with a source or kept and listed. Keep one line, `Deviations from the plan:`, in `log.md`:
+each part added, dropped or moved against the plan, with the reason, or "none". The integrated
+result is the deliverable. Before it replaces an existing file of the user, make a version copy
+(task-folder.md, "Versions").
 
 ## Stage 4. Prove
 
-For each "done when" check, give the evidence: a count, a list, a recomputed number, a quote of the
-requirement next to the place that meets it. Fill `claims.md`: one row per claim the result relies
-on, with its source ID, dataset or check, and a status (`sourced`, `computed`, `not verified`).
-A check that fails goes back to stage 3; do not start the review on a result that fails its own
-checks.
+For each done-when item, give the evidence: a count, a list, a recomputed number, a quote of the
+requirement next to the place that meets it. It goes at the top of `claims.md`, with a status:
+`met`, `met (by hand)`, `not met` or `not verified`. Without R numbers: one line per check. With R
+numbers: a table.
+
+```
+| R | Where it is met | Proof | Status |
+```
+
+Then the claim map in `claims.md`: one row per claim the result relies on, with its source ID,
+dataset or check, and a status (`sourced`, `computed`, `not verified`). A check that fails goes
+back to stage 3; do not start the review on a result that fails its own checks.
+
+A check that cannot run (a command that is not allowed, a missing tool) does not stop the task. For
+a short text or at most about 20 figures, count or recompute by hand with the working shown. The
+status is then `met (by hand)`, never plain `met`, and the fresh reviewer is asked to count again.
+More than that: the status is `not verified`. Go on to the review, and name each such check in the
+delivery message. The one exception is a check on a large data file: there the task stops
+(context.md).
 
 ## Stage 5. Layered review
 
@@ -179,11 +195,13 @@ changed. Make every Low fix before the next round or the delivery.
 
 ## Stage 6. Deliver
 
-Write the delivery message: where the result is, which version, what was checked, the counts from
-the fact checker, every claim still `not verified`, every item under `Not checked:`, every open
-`[MISSING: ...]`, every ESCALATE, and any file the reviewers could not read (a binary format
-without a text export). Moving the result anywhere outside the task folder or the place the brief
-named, or sending, sharing or submitting it, is gate 1: stop for the go.
+Write the delivery message: where the result is, which version, each done-when item that is not
+met, not verified or met only by hand (with R numbers: the status of each one), the assumptions
+that shaped the result, what was checked, the counts from the fact checker, every claim still `not
+verified`, every item under `Not checked:`, every open `[MISSING: ...]`, every ESCALATE, and any
+file the reviewers could not read (a binary format without a text export). Moving the result
+anywhere outside the task folder or the place the brief named, or sending, sharing or submitting
+it, is gate 1: stop for the go.
 
 ## Stage 7. Learn
 
@@ -193,13 +211,14 @@ caught, is a miss: learning.md. End with `DONE` as the last line of `log.md`.
 ## Quick lane
 
 For a small change to an existing result (a paragraph, a table, a fix of a reviewer finding the
-user saw), or a tiny new task (one short output, about 300 words or fewer), when all of these hold:
-low risk, no private input, no new outside facts, one output. Steps: brief without a scout, work
-without a plan review, 5a fresh reviewer, 5b when a claim changed, 5d domain expert. A new input or
-an outside fact that turns up later moves the task out of the lane: write a plan. Say "quick lane"
-in the brief, and give the cost (one worker or the lead, one review round) in its `Done when:` or
-`Limits:` line; the go on the brief covers that cost (gate 8). Make the version copy before the
-change, as always.
+user saw), or a tiny new task (one short output, about 300 words or fewer), when all of these
+hold: low risk, no private input, no new outside facts, one output. Steps: a brief without a
+scout; the user's go; the work, without a plan review; 5a fresh reviewer, 5b when a claim changed,
+5d domain expert. A new input or an outside fact that turns up later moves the task out of the
+lane: write a plan. Say "quick lane" in the brief, and give the cost (one worker or the lead, one
+review round) in its `Done when:` or `Limits:` line; the go on the brief covers that cost (gate
+8). Make the version copy before the change, as always. A very short result also gets 5a and 5d,
+on purpose: two small runs.
 
 ## Rules
 

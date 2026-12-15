@@ -69,10 +69,10 @@ sending or sharing through a connector is gate 1, always.
 Agents read text only. For each binary input or deliverable (word processor, PDF, spreadsheet):
 - make a text export in `exports/` in the task folder, with an installed document skill or a short
   script;
-- show the export commands in one message, with what each reads and writes; one go covers them
-  under the conditions of gates.md, "Running scripts". Exports run before the plan, so this is a
-  go of its own (without agents, the brief go covers them: modes.md): record it in `log.md`. A skill's or the user's script in this message follows
-  the same rule as in the plan (gates.md, "Running scripts");
+- show the export commands in one message, with what each reads and writes; one go covers them under
+  the conditions of gates.md, "Running scripts". Exports run before the plan, so this is a go of its
+  own (without agents, the brief go covers them: modes.md): record it in `log.md`. A skill's or the
+  user's script in this message follows the same rule as in the plan (gates.md, "Running scripts");
 - make the export again after every change to the file, and note it in `log.md`. A stale export
   misleads the reviewers.
 
@@ -97,10 +97,11 @@ folder sits in a synced folder, repeat the sync warning (task-folder.md, "Setup"
 ## Masked copy
 
 When the result holds private material and the user allowed web checks (gates.md, gate 2), the
-lead makes a masked copy of the result for the fact checker and the validator: private names,
-partners, figures, amounts and identifiers replaced by neutral labels, also inside the text. The
-claims to check stay readable. Totals, percentages and dates in the real file are checked by a
-script under the `Scripts:` go; the reviewers get only its pass or fail result.
+lead makes a masked copy of the result, the brief, `claims.md` and `facts.md` for the fact checker
+and the validator: private names, partners, figures, amounts and identifiers replaced by neutral
+labels, also inside the text. The claims to check stay readable. Totals, percentages and dates in
+the real file are checked by the lead, by hand for a few figures or with a script under the
+`Scripts:` go; the web reviewers get only the pass or fail result.
 
 ## Final binary deliverable
 

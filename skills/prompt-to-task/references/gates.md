@@ -32,7 +32,7 @@ High risk stops after the brief for the user's go.
    - The fact checker and the validator read the result and have web tools. When the result holds
      private material, ask the user before stage 5b or 5c whether they may search the web for this
      task. On no, they check only against the user's own sources and mark the rest NOT VERIFIED.
-     On yes, they get the masked copy the lead makes (context.md, "Masked copy"), never the real
+     On yes, they get the masked copies the lead makes (context.md, "Masked copy"), never the real
      file.
    - Every agent with web tools lists its queries and fetched URLs under `Searches:`. The lead
      checks them after each run. This check comes after the fact: a query that broke the rule has
@@ -44,7 +44,8 @@ High risk stops after the brief for the user's go.
    or is answered ESCALATE.
 5. **Rounds.** Three review rounds with a new or reopened finding of severity Medium or higher. A
    fourth round never starts on its own: stop and rethink the approach with the user.
-6. **Failed check.** A done-when check fails after its retry, or a reviewer is `not run`. In solo mode:
+6. **Failed check.** A done-when check fails after its retry (a check that could not run is not a
+   failed check: pipeline.md, stage 4), or a reviewer is `not run`. In solo mode:
    a self-check pass that was not done.
 7. **Overwrite.** A change to an existing file of the user, without a version copy.
 8. **Cost.** A run beyond the `Cost:` line of the plan that the user approved. In the quick lane,
@@ -61,6 +62,10 @@ High risk stops after the brief for the user's go.
     stop and show it.
 
 ## Running scripts
+
+One exception: a count of words or lines with `wc`, `grep -c` or the same built-in command of the
+shell, on one file in the task folder, needs no go. No pipe, no redirect, no second command, no
+other file. Everything else follows this section.
 
 Workers and reviewers have no shell. Only the lead runs a script, and only when:
 - the lead wrote it in the task folder, or it is the user's own script, or a script that an

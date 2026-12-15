@@ -18,7 +18,8 @@ a venue rule that the plan did not apply.
 3. Keep it generic: no person, client, private fact or confidential content. "Check that every
    abbreviation in a table is defined in its caption" is a lesson; a lesson about one client's
    report is not.
-4. Start `prompt-to-task:validator` in lesson mode with the miss, the result and the lesson.
+4. Start `prompt-to-task:validator` in lesson mode with the miss, the lesson and the one
+   passage it is about, masked when private (prompting.md, part B).
    Store it only on STORE.
    Without agents there is no validator: modes.md, stage 7.
 5. Show the lesson to the user and store it on their yes.

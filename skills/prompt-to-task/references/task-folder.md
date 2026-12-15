@@ -22,7 +22,7 @@ tasks/
     shared/glossary.md       terms every worker uses
     shared/outline.md        the structure of the deliverable
     facts.md                 outside facts and sources (research.md)
-    claims.md                claim to evidence map (stage 4)
+    claims.md                claim map; with R numbers, the requirement table first (stage 4)
     work/<ID>-<slug>.<ext>   one output per subtask
     result/                  the integrated deliverable, unless the brief names another place
     versions/v<N>/           copies before each change
@@ -51,9 +51,10 @@ An empty answer is "none". The user may skip setup.
 7. Sync: may task folders sit in a folder that a cloud drive syncs? When the answer is no and the
    current folder is synced, say so before the first task.
 
-`CONTEXT.md`, `LESSONS.md`, `inputs/` and `exports/` may hold private material. The pipeline
-never sends or shares them. Temporary files are already in the app's sandbox: see modes.md,
-"Temporary files". Whether `tasks/` goes into a shared folder or a repository is the user's choice: say so once at setup.
+`CONTEXT.md`, `LESSONS.md`, `inputs/` and `exports/` may hold private material. The pipeline never
+sends or shares them. Temporary files are already in the app's sandbox: see modes.md, "Temporary
+files". Whether `tasks/` goes into a shared folder or a repository is the user's choice: say so once
+at setup.
 
 A folder synced by a cloud drive can lock files while many workers write. When the task folder sits
 in one and a wave fails on a locked file, say so and suggest a local folder. Sync can also change
