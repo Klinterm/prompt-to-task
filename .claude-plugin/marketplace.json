@@ -3,7 +3,7 @@
   "owner": {
     "name": "Karel Lintermans"
   },
-  "description": "From prompt to finished task for Claude Code, without code or git: brief, reviewed plan, parallel workers, evidence, layered fresh review with a fact checker, and delivery on your word.",
+  "description": "From prompt to finished task, in Claude Code, Cowork and chat, without code or git: brief, reviewed plan, parallel workers, evidence, layered fresh review with a fact checker, and delivery on your word.",
   "plugins": [
     {
       "name": "prompt-to-task",

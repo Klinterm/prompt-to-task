@@ -8,10 +8,11 @@ structure, found before the plan, not guessed.
 Before the BRIEF, unless the task is tiny (pipeline.md, "Quick lane"; say "no scout" in the brief):
 
 1. **Fitting skills.** From the skill list in your own context, pick the installed skills whose
-   description fits the request. Find each path with Glob `**/<skill-name>/SKILL.md`, through all
-   subfolders, in this order: the project's `.claude/skills/`, then `skills/` and `plugins/` under
-   the Claude config folder (`$CLAUDE_CONFIG_DIR`, else `~/.claude`). Synced and uploaded skills
-   can sit several folders deep. Ignore a copy in a `.trash` folder. No copy, or several that may
+   description fits the request. Use the path your own context shows for a skill. No path there:
+   Glob `**/<skill-name>/SKILL.md`, through all subfolders, in this order: the project's
+   `.claude/skills/`, then `skills/` and `plugins/` under the Claude config folder
+   (`$CLAUDE_CONFIG_DIR`, else `~/.claude`), when this app has them. Synced and uploaded skills can
+   sit several folders deep. Ignore a copy in a `.trash` folder. No copy, or several that may
    differ: load the skill with the Skill tool and use the base folder it reports. Still no path:
    say so in the `Context:` line. Never guess a path. For a skill with many files, pass only the
    files its SKILL.md points to.
@@ -70,7 +71,7 @@ Agents read text only. For each binary input or deliverable (word processor, PDF
   script;
 - show the export commands in one message, with what each reads and writes; one go covers them
   under the conditions of gates.md, "Running scripts". Exports run before the plan, so this is a
-  go of its own: record it in `log.md`. A skill's or the user's script in this message follows
+  go of its own (without agents, the brief go covers them: modes.md): record it in `log.md`. A skill's or the user's script in this message follows
   the same rule as in the plan (gates.md, "Running scripts");
 - make the export again after every change to the file, and note it in `log.md`. A stale export
   misleads the reviewers.

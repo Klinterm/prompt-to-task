@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.0 (2026-12-15)
+
+Works outside Claude Code. Not yet tested in Cowork or chat. Tested in Claude Code: one short task
+from brief to delivery with the agent tools switched off, and one brief with the scout. The evals
+were not rerun.
+
+- New reference `modes.md`. At stage 0 the skill checks what the session can do: agents, lasting or
+  temporary files, scripts. The brief gets a `Mode:` line.
+- With agents (Claude Code, and Cowork according to its documentation): the full pipeline.
+- Without agents (chat): one Claude does the stages in order and checks its own work in three
+  passes. It never calls that a review. On a private task the user approves the exact search
+  queries first.
+- Temporary files: the deliverable and one `task-state.md` as downloads; a new chat resumes from it.
+- A finished result can get the review stages only, for example after a chat task.
+- The skill moved to `skills/prompt-to-task/`, the documented layout for all apps. The command is
+  the same for the plugin. For a clone in the skills folder it is now
+  `/prompt-to-task:prompt-to-task`, and its agents load.
+- Agents without web tools are also told never to use the web, and the researcher never to open a
+  file: tool limits are documented for Claude Code only.
+- The skill stops when it cannot read its own rule files. In a test it went on without them.
+- Privacy wording: "never leaves the machine" is replaced by what the skill can promise.
+
 ## 0.3.1 (2026-12-15)
 
 - The lead finds installed skills in all subfolders. 0.3.0 did not say to search deeper than one

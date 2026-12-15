@@ -20,6 +20,7 @@ a venue rule that the plan did not apply.
    report is not.
 4. Start `prompt-to-task:validator` in lesson mode with the miss, the result and the lesson.
    Store it only on STORE.
+   Without agents there is no validator: modes.md, stage 7.
 5. Show the lesson to the user and store it on their yes.
 
 ## LESSONS.md

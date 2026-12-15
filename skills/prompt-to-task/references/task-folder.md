@@ -43,17 +43,17 @@ An empty answer is "none". The user may skip setup.
 4. Sources: the region and period that count, sources to prefer, sources to exclude.
 5. Integrity: authorship, how the use of AI tools is disclosed, originality and data
    availability rules. The skill follows these; it never decides them.
-6. Private: material that must never leave this machine (unpublished data, client names,
-   personal data). It never goes into a web search or to an outside service. Two more questions on
-   it: may this material appear in the result? And may a result that holds it leave the machine
-   (be mailed, shared, submitted)? A result that holds it and may not leave is a draft for the user
-   only: say so in the brief.
+6. Private: material that must never go into a web search, to an outside service or to another
+   person (unpublished data, client names, personal data). Claude itself reads the files you give
+   it, as in any chat: leave out what even Claude may not read. Two more questions on it: may this
+   material appear in the result? And may a result that holds it be mailed, shared or submitted? A
+   result that holds it and may not be shared is a draft for the user only: say so in the brief.
 7. Sync: may task folders sit in a folder that a cloud drive syncs? When the answer is no and the
    current folder is synced, say so before the first task.
 
-`CONTEXT.md`, `LESSONS.md`, `inputs/` and `exports/` may hold private material. They stay local.
-Whether `tasks/` goes into a shared folder or a repository is the user's choice: say so once at
-setup.
+`CONTEXT.md`, `LESSONS.md`, `inputs/` and `exports/` may hold private material. The pipeline
+never sends or shares them. Temporary files are already in the app's sandbox: see modes.md,
+"Temporary files". Whether `tasks/` goes into a shared folder or a repository is the user's choice: say so once at setup.
 
 A folder synced by a cloud drive can lock files while many workers write. When the task folder sits
 in one and a wave fails on a locked file, say so and suggest a local folder. Sync can also change

@@ -1,7 +1,8 @@
 # The pipeline
 
 The one home for stages 0 to 7. Read it once per task. SKILL.md has the summary; gates.md has the
-gates; swarm.md has the workers; task-folder.md has the files.
+gates; swarm.md has the workers; task-folder.md has the files; modes.md has what changes without
+agents.
 
 ## Terms
 
@@ -21,7 +22,7 @@ gates; swarm.md has the workers; task-folder.md has the files.
 ## Why it is built this way
 
 - Human attention is kept for what only a human can decide: the goal, the approach, the claims
-  that carry the result, and anything that leaves the machine.
+  that carry the result, and anything that leaves the task folder.
 - Review happens in layers. Each layer misses some things; few problems pass all of them.
 - An agent must show evidence, not claim that it is done.
 - A reviewer with fresh context finds what the author is blind to. Never give it the chat.
@@ -42,15 +43,15 @@ is fine". Always: the brief, and in stage 2 the plan; in stage 5 the path of the
 `claims.md` and `facts.md` when they exist, and the lines of `tasks/CONTEXT.md` and
 `tasks/LESSONS.md` for that stage, the `Skills:` line (context.md) for the plan reviewer, the
 fresh reviewer and the domain expert (the fact checker and the validator check sources, not skill
-rules), and text exports instead of binary files. Every path is absolute. In a follow-up round: the findings answered FIX or CONTEST
-with their evidence, and the request to start the report with one verdict line per such finding:
+rules), and text exports instead of binary files. Every path is absolute. In a follow-up round: the
+findings answered FIX or CONTEST with their evidence, and the request to start the report with one
+verdict line per such finding:
 `<ID>: FIXED | NOT FIXED | CONTEST ACCEPTED | CONTEST REJECTED, <evidence>`.
 
 Reviewers are read-only. The lead writes their reports to `review/round-<n>.md`.
 
-A missing agent type: never start a general agent in its place. Stop, and say: "The prompt-to-task
-agents did not load. Run `/reload-plugins`, or install the plugin again." A review without its
-agent does not count.
+A missing agent type: never start a general agent in its place. Follow modes.md, "Find the mode". A
+review without its agent does not count as a review.
 
 ## Which agent when
 
@@ -84,8 +85,8 @@ In the PLAN `Cost:` line, count agent runs per model:
 Give a range, and put the high end in the go question. Scripts and exports cost no agent runs; list
 them in `Scripts:`.
 
-Check the setup once per session with `claude auth status`. When that command needs an approval
-the user did not give, do not ask for it only for this: treat the setup as unknown.
+Check the setup once per session with `claude auth status`, only where that command exists. When it
+needs an approval the user did not give, do not ask for it only for this: treat the setup as unknown.
 - a subscription plan: give agent runs and a rough token count, as plan usage. No price in money.
 - API billing: give the price too, with the tokens and agent runs.
 - unknown: give agent runs and tokens, and say that the price depends on the setup.
@@ -94,15 +95,15 @@ the user did not give, do not ask for it only for this: treat the setup as unkno
 
 See SKILL.md. Start the scout first (context.md, "Stage 0"), except for a tiny task. Risk follows
 gates.md, "Risk level". The brief names the private material in `Limits:` so every later stage
-knows what must stay on the machine.
+knows what must never be searched for or shared.
 
 ## Stage 1. Understand
 
 After the brief go: write `brief.md` and `context.md`, copy the connector files the user picked to
 `inputs/`, and make text exports and data profiles (context.md, "Stage 1"). Read the inputs, the
 exports and the skill sections. List what is known, what is missing and what needs an outside
-source. Outside facts or sources: research.md. Private inputs stay local: a web search holds only
-public terms (gate 2).
+source. Outside facts or sources: research.md. Private inputs never go into a web search: it holds
+only public terms (gate 2).
 
 ## Stage 2. Plan
 

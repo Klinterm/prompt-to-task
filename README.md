@@ -3,14 +3,27 @@
 From prompt to finished task, for work without code or git: a scientific paper, a report, a
 literature review, an analysis, a proposal, a plan.
 
-You give Claude Code a task. prompt-to-task does not just start writing. It writes a brief, makes a
+You give Claude a task. prompt-to-task does not just start writing. It writes a brief, makes a
 plan that two reviewers check, splits the work over parallel workers, merges their parts into one
 result, proves each requirement with evidence, and has the result checked by fresh reviewers and a
 fact checker. Nothing is sent, shared or published without your word.
 
-Status: untested prototype. The acceptance test of version 0.2 passed on a short report; the context
-scout and the two real-task lines in `TESTING.md` have not run yet. Feedback is welcome
-(see "Problems and ideas").
+Status: untested prototype. An acceptance test of an early version passed 13 of 15 lines on a short
+report in Claude Code. The context scout, Cowork, chat and the two real-task lines in `TESTING.md`
+have not run yet. Feedback is welcome (see "Problems and ideas").
+
+## Where it works
+
+| | Claude Code | Cowork | Chat |
+|---|---|---|---|
+| Who checks the work | separate reviewers | separate reviewers | Claude checks its own work |
+| Parallel workers | yes | yes | no, one after the other |
+| Your files | your folder | the folder you pick | a temporary sandbox: download them |
+| Tested | an early version | not yet | not yet |
+
+The skill looks at what the session can do and says it in the `Mode:` line of the brief. Chat does
+not load the agents of a plugin, so there is no independent review there. The delivery message says
+so. For confidential work, or work that you submit, use Cowork or Claude Code.
 
 prompt-to-task is the sister of [prompt-to-ship](https://github.com/Klinterm/prompt-to-ship), which
 does the same for code changes in a git repository. The ideas are the same. The git parts are gone.
@@ -42,6 +55,8 @@ who did not make it.
 | 7. Learn | A miss becomes a lesson for the next task. | the lead, the validator |
 
 The "lead" is the main Claude session. It owns the result and starts every agent.
+
+In chat, Claude does all these steps itself, in separate passes.
 
 ## Finding the right context
 
@@ -117,6 +132,10 @@ Invented or misused references are the biggest risk in research writing. So:
 
 ## Your data stays yours
 
+- Claude itself reads the files you give it, as in any session. This section is about what goes
+  further than that.
+- In chat, your files go to a sandbox that belongs to the chat. They do not stay only on your
+  computer.
 - You name private material once, in `tasks/CONTEXT.md` or in the brief.
 - Workers read your files but have no web access. The researcher searches the web but never sees
   your files: it gets only questions in public terms.
@@ -125,9 +144,14 @@ Invented or misused references are the biggest risk in research writing. So:
 - Every agent with web access lists its queries and the pages it opened. The lead checks them after
   each run. This is a check after the fact, not a filter: a query that broke the rule has already
   gone out, and you are told at once.
+- The tool limits of the agents, such as "workers have no web", are documented for Claude Code.
+  For Cowork we found no documentation. There the agents are told to stay off the web, but the app
+  may not enforce it.
+- In chat there are no separate agents. On a private task you approve the exact search queries
+  first.
 - Nothing is sent, shared, uploaded, submitted or published without your explicit go for that one
   action.
-- `tasks/CONTEXT.md` and `tasks/LESSONS.md` are local files. Whether they go into a shared folder
+- `tasks/CONTEXT.md` and `tasks/LESSONS.md` stay in your work folder. Whether they go into a shared folder
   is your choice.
 - Authorship, how you disclose the use of AI tools, and originality rules are yours to decide. You
   write them in `CONTEXT.md`; the reviewers check that the result follows them.
@@ -153,7 +177,7 @@ Add `tasks/` to a `.gitignore` if your work folder is a repository and you want 
 
 ## Install
 
-**A. As a plugin**
+**A. Claude Code, as a plugin**
 
 1. In Claude Code, run `/plugin marketplace add Klinterm/prompt-to-task`. Without an SSH key for
    GitHub, recent versions of Claude Code fall back to HTTPS by themselves. If the step still fails,
@@ -163,7 +187,7 @@ Add `tasks/` to a `.gitignore` if your work folder is a repository and you want 
 2. Run `/plugin install prompt-to-task@prompt-to-task`.
 3. Start a new session. The command is `/prompt-to-task:prompt-to-task`.
 
-**B. As a skills folder**
+**B. Claude Code, as a skills folder**
 
 1. Clone the repository into your skills folder:
 
@@ -173,13 +197,21 @@ Add `tasks/` to a `.gitignore` if your work folder is a repository and you want 
 
    On Windows the folder is `%USERPROFILE%\.claude\skills\prompt-to-task`. When the environment
    variable `CLAUDE_CONFIG_DIR` is set, the skills folder is `skills` inside that folder instead.
-2. Start a new session. The command is `/prompt-to-task`.
-3. Check `/agents`. Whether the agents load from a skills folder is not tested yet. If they do not
-   show, use path A: the pipeline stops without its agents.
+2. Start a new session. The command is `/prompt-to-task:prompt-to-task`. The agents load with it:
+   check `/agents`.
+
+**C. Cowork and chat, as an upload**
+
+1. Download the repository as a zip: on GitHub, **Code**, then **Download ZIP**.
+2. In the Claude app, open the plugins page and choose **Add**, then **Upload plugin**.
+3. In Cowork, pick the folder where your work lives. In chat, attach your files.
+4. Ask for your task and name prompt-to-task, or type `/` and pick it.
+
+An uploaded copy does not follow GitHub. For a new version, upload the new zip.
 
 ## Use
 
-1. Open Claude Code in the folder where your work lives.
+1. Open Claude Code or Cowork in the folder where your work lives, or attach your files in a chat.
 2. Run the command with your task, for example:
 
    ```
@@ -220,7 +252,7 @@ agent teams feature, where agents message each other.
 
 ## Requirements
 
-Claude Code with plugin support. Web search for the researcher and the fact checker; without it,
+Claude Code, Cowork or chat with plugin support. Web search for the researcher and the fact checker; without it,
 every outside fact is reported as not found.
 
 ## Problems and ideas
@@ -231,12 +263,13 @@ Open an issue at https://github.com/Klinterm/prompt-to-task/issues.
 
 | Path | What |
 |---|---|
-| `SKILL.md` | The orchestrator: brief, stages, standing rules. |
-| `references/pipeline.md` | Stages 0 to 7, reviewers, findings, rounds, cost. |
+| `skills/prompt-to-task/SKILL.md` | The orchestrator: brief, stages, standing rules. |
+| `references/pipeline.md` (all references are in `skills/prompt-to-task/`) | Stages 0 to 7, reviewers, findings, rounds, cost. |
 | `references/swarm.md` | Subtasks, waves, worker prompt, checks after each wave, integration. |
 | `references/task-folder.md` | Layout, setup, versions, log, resume. |
 | `references/gates.md` | Risk levels and the gates that always stop. |
 | `references/research.md` | Outside facts and the fact table. |
+| `references/modes.md` | What changes without agents, a lasting folder or scripts. |
 | `references/context.md` | Scout, skills, connectors, text exports, large data. |
 | `references/learning.md` | Lessons from misses. |
 | `agents/` | The eight agents. |

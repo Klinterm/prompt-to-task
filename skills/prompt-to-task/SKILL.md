@@ -15,10 +15,14 @@ Answer plainly, in the user's language.
 | pipeline.md | always, once per task |
 | gates.md | always at stage 0; again before stage 3, before any action outside the task folder, and at stage 6 |
 | task-folder.md | always at stage 0; setup when `tasks/CONTEXT.md` is missing |
+| modes.md | always at stage 0: what this app can do (agents, files, scripts) |
 | context.md | always at stage 0 and stage 1: scout, skills, connectors, exports, large data |
 | swarm.md | stage 2, when the plan has more than one subtask; stage 3 |
 | research.md | the task needs an outside fact or source |
 | learning.md | stage 7, or `tasks/LESSONS.md` exists |
+
+A file marked "always" that you cannot read: stop, say which one and why, and ask for access. Never
+run the pipeline from this page alone.
 
 ## Before stage 0
 
@@ -32,9 +36,11 @@ Answer plainly, in the user's language.
 4. **Resume.** A task folder with a `log.md` whose last line is not `DONE`: offer to resume from
    that line (task-folder.md, "Resume").
 
+5. **Mode.** Find out what this session can do (modes.md). Without agents, work in solo mode.
+
 ## Stage 0. Brief (always first)
 
-Never run the request literally. Start the scout (context.md), then show at most eleven lines:
+Never run the request literally. Start the scout (context.md), then show at most twelve lines:
 
 ```
 BRIEF
@@ -43,7 +49,8 @@ Audience:    <who reads or uses the result, and what they need from it>
 Deliverable: <file name and format, length, where it goes>
 Inputs:      <files, data, notes, earlier versions the task builds on>
 Context:     <skills used; connectors that may hold inputs; scout: 1 run, or "no scout">
-Limits:      <what must not happen; private material that must not leave the machine>
+Mode:        <who checks the work; where the files stay; scripts yes or no (modes.md)>
+Limits:      <what must not happen; private material that must not be searched for or shared>
 Done when:   <measurable checks, each with how it is proven>
 Risk:        <low | normal | high, with the reason (gates.md)>
 Open:        <only questions that change the approach, or "none">
@@ -85,10 +92,11 @@ Reviewers:   <verdicts after the review>
 7. **Learn:** a miss becomes a lesson (learning.md).
 
 Never skip stage 2 (except in the quick lane), 5a or 5d. Say which agents ran and what they found.
+Without agents, the self-check passes in modes.md replace 5a to 5e; never call them a review.
 
 ## Standing rules
 
-- Nothing leaves the machine or reaches another person without the user's go: no send, post,
+- Nothing leaves the task folder or reaches another person without the user's go: no send, post,
   share, upload, submit or publish, and no private content in a web search.
 - Never overwrite a file of the user without a version copy first.
 - Never invent a source, a quote, a number or a reference. A claim that is not verified is marked

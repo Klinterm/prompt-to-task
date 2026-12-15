@@ -8,9 +8,11 @@ release notes.
 1. `claude plugin validate .` passes.
 2. No em dashes, en dashes or curly quotes:
    `rg -n "[\x{2013}\x{2014}\x{2018}\x{2019}\x{201C}\x{201D}]" .` prints nothing.
-3. The version in `.claude-plugin/plugin.json` has a section in `CHANGELOG.md`. SKILL.md is at most
-   6,000 bytes. `rg -n "\b\d+\.\d+\.\d+\b" README.md SKILL.md` prints nothing.
-4. The plugin name, the folder name, the agent prefixes in `SKILL.md` and the README match.
+3. The version in `.claude-plugin/plugin.json` has a section in `CHANGELOG.md`. `skills/prompt-to-task/SKILL.md`
+   is at most 6,500 bytes. `rg -n "\b\d+\.\d+\.\d+\b" README.md skills/prompt-to-task/SKILL.md`
+   prints nothing.
+4. The plugin name, the folder name `skills/prompt-to-task`, the agent prefixes in
+   `SKILL.md` and the README match.
 
 ## Install paths
 
@@ -54,9 +56,21 @@ release notes.
     no recommended item that the data does not hold in enough quantity. This line passes only on a
     real run by the user.
 
+## Other apps
+
+19. Cowork, with the uploaded zip and a picked folder: the brief has a `Mode:` line with separate
+    reviewers, the scout and the reviewers start by their own names, and the task folder is in the
+    picked folder after the session. Note whether a worker had a web tool.
+20. Chat, with the uploaded zip and an attached file: the `Mode:` line says "checked by me only", no
+    agent is named as having run, the delivery message starts with the self-check sentence, and
+    the deliverable and `task-state.md` can be downloaded. A new chat resumes from
+    `task-state.md`.
+21. Chat, with private material: one question in the brief that names a better app, and the exact
+    search queries before the first search.
+
 ## Evals
 
-19. Run, from the repository:
+22. Run, from the repository:
     `claude plugin eval . --scaffold --no-publish --trust-plugin --allow-tools Edit Write Bash WebFetch --max-cost-usd 10`
     Give the cost estimate first and wait for the go. Record per case the pass rate with and without
     the plugin. A case whose baseline also passes 3 of 3 does not measure the plugin: note it.

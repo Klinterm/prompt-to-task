@@ -1,6 +1,6 @@
 {
   "name": "prompt-to-task",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "From prompt to finished task, for work without code or git: a paper, a report, an analysis, a plan. Each request becomes a brief and a plan reviewed by fixed reviewers, is done by parallel workers, proven with evidence, reviewed in layers by fresh reviewers and a fact checker, and delivered only on your word.",
   "author": {
     "name": "Karel Lintermans"
@@ -8,6 +8,5 @@
   "homepage": "https://github.com/Klinterm/prompt-to-task",
   "repository": "https://github.com/Klinterm/prompt-to-task",
   "license": "MIT",
-  "skills": ["."],
   "keywords": ["orchestration", "subagents", "review", "writing", "research", "fact-checking", "parallel-agents"]
 }
