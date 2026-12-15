@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-15)
+
+- The lead finds installed skills in all subfolders. 0.3.0 did not say to search deeper than one
+  level, so it could miss synced and uploaded skills. Copies in a `.trash` folder are ignored. With
+  no copy or several, the lead loads the skill and uses the base folder it reports.
+
 ## 0.3.0 (2026-12-13)
 
 Agents find the right context themselves, and the fixes from the 0.2.0 acceptance test. The evals
